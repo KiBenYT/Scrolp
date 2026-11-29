@@ -1,7 +1,7 @@
 {
   "name": "scrolp",
   "version": "1.0.0",
-  "description": "Scrolp - Plataforma open-source leve e limpa de vídeos curtos estilo TikTok",
+  "description": "Scrolp - Open-source short videos platform,
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
