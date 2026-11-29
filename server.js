@@ -41,6 +41,8 @@ const DEFAULT_DB = {
   likes: [],         // { userId, videoId, createdAt }
   saves: [],         // { userId, videoId, createdAt }
   comments: [],      // { id, videoId, userId, text, createdAt }
+  commentLikes: [],  // { userId, commentId, createdAt }
+  commentReplies: [],// { id, commentId, videoId, userId, text, createdAt }
   messages: [],      // { id, fromId, toId, text, videoId, read, createdAt }
   notifications: [], // { id, type: 'system'|'like'|'comment'|'follow', title, message, targetUserId, actorId, videoId, createdAt, readBy: [] }
 };
@@ -62,6 +64,8 @@ function loadDb() {
       likes: Array.isArray(parsed.likes) ? parsed.likes : [],
       saves: Array.isArray(parsed.saves) ? parsed.saves : [],
       comments: Array.isArray(parsed.comments) ? parsed.comments : [],
+      commentLikes: Array.isArray(parsed.commentLikes) ? parsed.commentLikes : [],
+      commentReplies: Array.isArray(parsed.commentReplies) ? parsed.commentReplies : [],
       messages: Array.isArray(parsed.messages) ? parsed.messages : [],
       notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
     };
@@ -376,10 +380,68 @@ function sanitizeUser(user, viewerId = null) {
   };
 }
 
+function formatCommentAuthor(userId) {
+  const author = db.users.find((u) => u.id === userId);
+  return author
+    ? {
+        id: author.id,
+        username: author.username,
+        displayName: author.displayName || author.username,
+        avatarUrl: author.avatarUrl || '',
+      }
+    : {
+        id: userId,
+        username: 'usuario',
+        displayName: 'Usuário',
+        avatarUrl: '',
+      };
+}
+
+function formatCommentReply(reply) {
+  return {
+    id: reply.id,
+    commentId: reply.commentId,
+    videoId: reply.videoId,
+    text: reply.text,
+    createdAt: reply.createdAt,
+    author: formatCommentAuthor(reply.userId),
+  };
+}
+
+function formatComment(comment, viewerId = null) {
+  const likesCount = db.commentLikes.filter((cl) => cl.commentId === comment.id).length;
+  const isLiked = viewerId
+    ? db.commentLikes.some((cl) => cl.commentId === comment.id && cl.userId === viewerId)
+    : false;
+  const replies = db.commentReplies
+    .filter((r) => r.commentId === comment.id)
+    .sort((a, b) => a.createdAt - b.createdAt)
+    .map(formatCommentReply);
+
+  return {
+    id: comment.id,
+    videoId: comment.videoId,
+    text: comment.text,
+    createdAt: comment.createdAt,
+    likesCount,
+    isLiked,
+    repliesCount: replies.length,
+    replies,
+    author: formatCommentAuthor(comment.userId),
+  };
+}
+
+function getVideoCommentsCount(videoId) {
+  return (
+    db.comments.filter((c) => c.videoId === videoId).length +
+    db.commentReplies.filter((r) => r.videoId === videoId).length
+  );
+}
+
 function formatVideo(video, viewerId = null) {
   const author = db.users.find((u) => u.id === video.userId);
   const likesCount = db.likes.filter((l) => l.videoId === video.id).length;
-  const commentsCount = db.comments.filter((c) => c.videoId === video.id).length;
+  const commentsCount = getVideoCommentsCount(video.id);
   const savesCount = db.saves.filter((s) => s.videoId === video.id).length;
 
   return {
@@ -443,11 +505,15 @@ function createInteractionNotification({ type, targetUserId, actorId, videoId = 
 // ============================================================================
 const app = express();
 
-app.use(cors({
+const corsOptions = {
   origin: '*',
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'x-admin-key'],
-}));
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -784,10 +850,15 @@ app.delete('/api/videos/:id', requireAuth, (req, res) => {
     return res.status(403).json({ error: 'Você só pode excluir seus próprios vídeos.' });
   }
 
+  const removedCommentIds = new Set(
+    db.comments.filter((c) => c.videoId === video.id).map((c) => c.id)
+  );
   db.videos.splice(idx, 1);
   db.likes = db.likes.filter((l) => l.videoId !== video.id);
   db.saves = db.saves.filter((s) => s.videoId !== video.id);
   db.comments = db.comments.filter((c) => c.videoId !== video.id);
+  db.commentReplies = db.commentReplies.filter((r) => r.videoId !== video.id);
+  db.commentLikes = db.commentLikes.filter((cl) => !removedCommentIds.has(cl.commentId));
 
   if (video.videoUrl && video.videoUrl.startsWith('/uploads/videos/')) {
     safeUnlink(path.join(ROOT_DIR, video.videoUrl));
@@ -852,30 +923,15 @@ app.post('/api/videos/:id/share', optionalAuth, (req, res) => {
   res.json({ sharesCount: video.sharesCount });
 });
 
-app.get('/api/videos/:id/comments', (req, res) => {
+app.get('/api/videos/:id/comments', optionalAuth, (req, res) => {
   const video = db.videos.find((v) => v.id === req.params.id);
   if (!video) return res.status(404).json({ error: 'Vídeo não encontrado.' });
 
+  const viewerId = req.user ? req.user.id : null;
   const comments = db.comments
     .filter((c) => c.videoId === video.id)
     .sort((a, b) => b.createdAt - a.createdAt)
-    .map((c) => {
-      const author = db.users.find((u) => u.id === c.userId);
-      return {
-        id: c.id,
-        videoId: c.videoId,
-        text: c.text,
-        createdAt: c.createdAt,
-        author: author
-          ? {
-              id: author.id,
-              username: author.username,
-              displayName: author.displayName || author.username,
-              avatarUrl: author.avatarUrl || '',
-            }
-          : { id: c.userId, username: 'usuario', displayName: 'Usuário', avatarUrl: '' },
-      };
-    });
+    .map((c) => formatComment(c, viewerId));
 
   res.json({ comments });
 });
@@ -908,20 +964,92 @@ app.post('/api/videos/:id/comments', requireAuth, (req, res) => {
   });
   saveDb();
 
-  const commentsCount = db.comments.filter((c) => c.videoId === video.id).length;
+  const commentsCount = getVideoCommentsCount(video.id);
   res.status(201).json({
-    comment: {
-      id: comment.id,
+    comment: formatComment(comment, req.user.id),
+    commentsCount,
+  });
+});
+
+app.post('/api/comments/:commentId/like', requireAuth, (req, res) => {
+  const comment = db.comments.find((c) => c.id === req.params.commentId);
+  if (!comment) return res.status(404).json({ error: 'Comentário não encontrado.' });
+
+  const idx = db.commentLikes.findIndex(
+    (cl) => cl.commentId === comment.id && cl.userId === req.user.id
+  );
+  let liked;
+  if (idx >= 0) {
+    db.commentLikes.splice(idx, 1);
+    liked = false;
+  } else {
+    db.commentLikes.push({
+      userId: req.user.id,
+      commentId: comment.id,
+      createdAt: Date.now(),
+    });
+    liked = true;
+    createInteractionNotification({
+      type: 'like',
+      targetUserId: comment.userId,
+      actorId: req.user.id,
       videoId: comment.videoId,
-      text: comment.text,
-      createdAt: comment.createdAt,
-      author: {
-        id: req.user.id,
-        username: req.user.username,
-        displayName: req.user.displayName || req.user.username,
-        avatarUrl: req.user.avatarUrl || '',
-      },
-    },
+      title: 'Curtida no comentário',
+      message: `@${req.user.username} curtiu seu comentário.`,
+    });
+  }
+
+  saveDb();
+  const likesCount = db.commentLikes.filter((cl) => cl.commentId === comment.id).length;
+  res.json({ liked, likesCount });
+});
+
+app.get('/api/comments/:commentId/replies', optionalAuth, (req, res) => {
+  const comment = db.comments.find((c) => c.id === req.params.commentId);
+  if (!comment) return res.status(404).json({ error: 'Comentário não encontrado.' });
+
+  const replies = db.commentReplies
+    .filter((r) => r.commentId === comment.id)
+    .sort((a, b) => a.createdAt - b.createdAt)
+    .map(formatCommentReply);
+
+  res.json({ replies, repliesCount: replies.length });
+});
+
+app.post('/api/comments/:commentId/replies', requireAuth, (req, res) => {
+  const comment = db.comments.find((c) => c.id === req.params.commentId);
+  if (!comment) return res.status(404).json({ error: 'Comentário não encontrado.' });
+
+  const text = String(req.body.text || '').trim();
+  if (!text || text.length > 300) {
+    return res.status(400).json({ error: 'A resposta deve ter entre 1 e 300 caracteres.' });
+  }
+
+  const reply = {
+    id: generateId('rep_'),
+    commentId: comment.id,
+    videoId: comment.videoId,
+    userId: req.user.id,
+    text,
+    createdAt: Date.now(),
+  };
+
+  db.commentReplies.push(reply);
+  createInteractionNotification({
+    type: 'comment',
+    targetUserId: comment.userId,
+    actorId: req.user.id,
+    videoId: comment.videoId,
+    title: 'Nova resposta',
+    message: `@${req.user.username} respondeu ao seu comentário: "${text.slice(0, 60)}"`,
+  });
+  saveDb();
+
+  const repliesCount = db.commentReplies.filter((r) => r.commentId === comment.id).length;
+  const commentsCount = getVideoCommentsCount(comment.videoId);
+  res.status(201).json({
+    reply: formatCommentReply(reply),
+    repliesCount,
     commentsCount,
   });
 });

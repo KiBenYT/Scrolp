@@ -1,7 +1,7 @@
 {
   "name": "scrolp",
   "version": "1.0.0",
-  "description": "Scrolp - Open-source short videos platform,
+  "description": "Scrolp - Open-source short videos platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
