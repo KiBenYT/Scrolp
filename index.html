@@ -1318,9 +1318,9 @@
     // =========================================================================
     // CONFIGURAÇÃO DA API (Altere para o endereço da Wispbyte no GitHub Pages)
     // =========================================================================
-    const API_URL = (window.location.protocol === 'file:' || window.location.origin === 'null')
+    const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
       ? 'http://localhost:3000'
-      : window.location.origin;
+      : 'http://78.154.103.8:17123';
 
     // =========================================================================
     // ESTADO DA APLICAÇÃO
