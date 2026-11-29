@@ -1,2 +1,2492 @@
 <!DOCTYPE html>
+<<<<<<< HEAD
 teste exemplo
+=======
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Scrolp — Vídeos Curtos Open-Source</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elevated: #121216;
+      --bg-card: #18181f;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #ff2d55;
+      --accent-2: #00f2ea;
+      --accent-hover: #ff476a;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --sidebar-w: 230px;
+      --bottom-nav-h: 62px;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Layout Principal Desktop + Mobile */
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    /* Navegação Lateral (Desktop) */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      gap: 8px;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 18px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed 65%, var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(255, 45, 85, 0.35);
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+      position: relative;
+      text-align: left;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: rgba(255, 45, 85, 0.14);
+      color: #fff;
+    }
+
+    .nav-btn.active svg {
+      color: var(--accent);
+    }
+
+    .nav-badge {
+      position: absolute;
+      right: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #27272a, #3f3f46);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Área de Conteúdo Principal */
+    .main-area {
+      flex: 1;
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view {
+      display: none;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Navegação Inferior (Mobile Web) */
+    .bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .sidebar {
+        display: none;
+      }
+      .main-area {
+        height: calc(100dvh - var(--bottom-nav-h));
+      }
+      .bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: var(--bottom-nav-h);
+        background: rgba(12, 12, 16, 0.96);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        z-index: 40;
+        justify-content: space-around;
+        align-items: center;
+        padding: 0 6px;
+      }
+      .bottom-nav .nav-btn {
+        flex-direction: column;
+        gap: 3px;
+        padding: 6px 10px;
+        font-size: 0.68rem;
+        border-radius: 10px;
+        align-items: center;
+      }
+      .bottom-nav .nav-badge {
+        top: 2px;
+        right: 4px;
+        padding: 1px 5px;
+        font-size: 0.62rem;
+      }
+    }
+
+    /* ===================== FEED ESTILO TIKTOK ===================== */
+    #view-feed {
+      overflow: hidden;
+      position: relative;
+      background: #000;
+    }
+
+    .feed-topbar {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 15, 20, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .feed-tab-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.68);
+      transition: all 0.15s;
+    }
+
+    .feed-tab-btn.active {
+      background: #fff;
+      color: #09090b;
+    }
+
+    .feed-scroller {
+      width: 100%;
+      height: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .feed-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .video-slide {
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      background: #050507;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .video-stage {
+        height: calc(100% - 24px);
+        margin-top: 12px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .video-gradient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.82) 0%,
+        rgba(0, 0, 0, 0.22) 28%,
+        transparent 52%,
+        rgba(0, 0, 0, 0.35) 100%
+      );
+    }
+
+    .play-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.85);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 12;
+    }
+
+    .play-indicator.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .mute-btn {
+      position: absolute;
+      top: 16px;
+      right: 14px;
+      z-index: 16;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .video-actions {
+      position: absolute;
+      right: 12px;
+      bottom: 72px;
+      z-index: 16;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .creator-avatar-wrap {
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .creator-avatar-wrap .avatar {
+      width: 46px;
+      height: 46px;
+      border: 2px solid #fff;
+      cursor: pointer;
+    }
+
+    .follow-plus-btn {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      border: 2px solid #09090b;
+      line-height: 1;
+    }
+
+    .follow-plus-btn.following {
+      background: #27272a;
+      color: var(--accent-2);
+    }
+
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .action-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      transition: transform 0.14s, background 0.14s;
+    }
+
+    .action-btn:active .action-icon-circle {
+      transform: scale(0.88);
+    }
+
+    .action-btn.liked .action-icon-circle {
+      color: var(--accent);
+    }
+
+    .action-btn.saved .action-icon-circle {
+      color: #facc15;
+    }
+
+    .video-meta {
+      position: absolute;
+      left: 14px;
+      right: 76px;
+      bottom: 24px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .video-author-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .duration-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e4e4e7;
+    }
+
+    .video-caption {
+      font-size: 0.9rem;
+      line-height: 1.35;
+      color: #f4f4f5;
+      word-break: break-word;
+    }
+
+    .video-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.22);
+      z-index: 20;
+      cursor: pointer;
+    }
+
+    .video-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.08s linear;
+    }
+
+    .empty-state {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 32px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* ===================== CONTAINER PADRÃO (POSTAR / INBOX / PERFIL) ===================== */
+    .page-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    .page-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      transition: background 0.15s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* ===================== UPLOAD / POSTAR ===================== */
+    .upload-dropzone {
+      border: 2px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 16px;
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--accent);
+      background: rgba(255, 45, 85, 0.05);
+    }
+
+    .upload-preview-video {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      background: #000;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.15s;
+    }
+
+    .alert-box {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .alert-ok {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    /* ===================== INBOX (NOTIFICAÇÕES + DMS) ===================== */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .seg-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .notif-item {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .notif-item.system {
+      border-color: rgba(0, 242, 234, 0.35);
+      background: linear-gradient(135deg, rgba(0, 242, 234, 0.08), rgba(255, 45, 85, 0.07));
+    }
+
+    .notif-item.unread {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .dm-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+      height: calc(100dvh - 175px);
+      min-height: 400px;
+    }
+
+    @media (max-width: 767px) {
+      .dm-layout {
+        grid-template-columns: 1fr;
+        height: calc(100dvh - 210px);
+      }
+      .dm-layout.chat-open .dm-contacts-pane {
+        display: none;
+      }
+      .dm-layout:not(.chat-open) .dm-chat-pane {
+        display: none;
+      }
+    }
+
+    .dm-contacts-pane, .dm-chat-pane {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .dm-contacts-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .dm-contact-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: left;
+      transition: background 0.14s;
+    }
+
+    .dm-contact-row:hover, .dm-contact-row.active {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .dm-chat-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dm-back-btn {
+      display: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 767px) {
+      .dm-back-btn {
+        display: inline-flex;
+      }
+    }
+
+    .dm-messages-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dm-bubble {
+      max-width: 78%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .dm-bubble.me {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .dm-bubble.them {
+      align-self: flex-start;
+      background: #27272f;
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .shared-video-card {
+      margin-top: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      width: 200px;
+    }
+
+    .shared-video-card video {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .shared-video-info {
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      color: #f4f4f5;
+    }
+
+    .dm-compose {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    /* ===================== PERFIL ===================== */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .profile-header .avatar {
+      width: 84px;
+      height: 84px;
+      font-size: 1.8rem;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 24px;
+      margin: 6px 0;
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-box strong {
+      font-size: 1.1rem;
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-tile {
+      position: relative;
+      aspect-ratio: 9 / 14;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .grid-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .grid-tile-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 8px 8px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    .grid-del-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fca5a5;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      z-index: 5;
+    }
+
+    /* ===================== MODAIS E GAVETAS ===================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #18181f;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .comment-row {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .muted-text {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <span>Scrolp</span>
+      </div>
+
+      <button class="nav-btn active" data-tab="feed">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Feed
+      </button>
+      <button class="nav-btn" data-tab="post">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Postar
+      </button>
+      <button class="nav-btn" data-tab="inbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Inbox
+        <span id="sidebar-inbox-badge" class="nav-badge" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" data-tab="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Perfil
+      </button>
+
+      <div class="sidebar-footer" id="sidebar-auth-box"></div>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="main-area">
+      <!-- ABA 1: FEED -->
+      <section id="view-feed" class="view active">
+        <div class="feed-topbar">
+          <button class="feed-tab-btn active" data-feed-tab="foryou">Para Você</button>
+          <button class="feed-tab-btn" data-feed-tab="following">Seguindo</button>
+        </div>
+        <div id="feed-scroller" class="feed-scroller"></div>
+      </section>
+
+      <!-- ABA 2: POSTAR -->
+      <section id="view-post" class="view">
+        <div class="page-wrap">
+          <div class="page-title">
+            <span>Publicar Vídeo</span>
+            <span class="muted-text">Máx. 120 segundos</span>
+          </div>
+          <div class="card">
+            <div id="post-alert"></div>
+            <label class="upload-dropzone" for="video-file-input">
+              <div style="font-size:1.05rem;font-weight:700;margin-bottom:4px;">Selecionar vídeo da galeria</div>
+              <div class="muted-text">Formatos suportados: .mp4, .webm, .mov (até 120s)</div>
+              <input id="video-file-input" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" hidden />
+            </label>
+
+            <div id="post-preview-wrap" style="display:none;">
+              <video id="post-preview-video" class="upload-preview-video" controls playsinline></video>
+              <div id="post-duration-info" class="muted-text" style="margin-bottom:12px;"></div>
+            </div>
+
+            <div class="field">
+              <label for="post-caption">Legenda</label>
+              <textarea id="post-caption" class="textarea" rows="3" maxlength="300" placeholder="Escreva uma legenda curta..."></textarea>
+            </div>
+
+            <button id="post-submit-btn" class="btn-primary" style="width:100%;" disabled>Publicar Vídeo</button>
+
+            <div id="post-progress-area" style="display:none;margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+                <span>Enviando vídeo...</span>
+                <span id="post-progress-pct">0%</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div id="post-progress-bar" class="progress-bar-inner"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: INBOX -->
+      <section id="view-inbox" class="view">
+        <div class="page-wrap">
+          <div class="page-title">
+            <span>Inbox</span>
+            <button id="mark-notifs-read-btn" class="btn-secondary" style="padding:7px 12px;font-size:0.8rem;">Marcar lidas</button>
+          </div>
+
+          <div class="segmented">
+            <button class="seg-btn active" data-inbox-tab="notifications">Notificações do Sistema</button>
+            <button class="seg-btn" data-inbox-tab="dms">Mensagens (DMs)</button>
+          </div>
+
+          <div id="inbox-notifications-pane"></div>
+
+          <div id="inbox-dms-pane" style="display:none;">
+            <div id="dm-layout" class="dm-layout">
+              <div class="dm-contacts-pane">
+                <div style="padding:12px 14px;border-bottom:1px solid var(--border);font-weight:700;font-size:0.9rem;">
+                  Seguidores Mútuos
+                </div>
+                <div id="dm-contacts-list" class="dm-contacts-list"></div>
+              </div>
+              <div class="dm-chat-pane">
+                <div id="dm-chat-header" class="dm-chat-header">
+                  <button id="dm-back-btn" class="dm-back-btn">Voltar</button>
+                  <span id="dm-partner-title" class="muted-text">Selecione um amigo mútuo para conversar</span>
+                </div>
+                <div id="dm-messages-scroll" class="dm-messages-scroll"></div>
+                <form id="dm-compose-form" class="dm-compose" style="display:none;">
+                  <input id="dm-input" class="input" type="text" placeholder="Escreva uma mensagem..." maxlength="1000" />
+                  <button type="submit" class="btn-primary">Enviar</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: PERFIL -->
+      <section id="view-profile" class="view">
+        <div class="page-wrap" id="profile-container"></div>
+      </section>
+    </main>
+
+    <!-- Navegação Inferior Mobile -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="feed">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Feed
+      </button>
+      <button class="nav-btn" data-tab="post">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Postar
+      </button>
+      <button class="nav-btn" data-tab="inbox">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Inbox
+        <span id="mobile-inbox-badge" class="nav-badge" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" data-tab="profile">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Perfil
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: LOGIN / CADASTRO -->
+  <div id="modal-auth" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="auth-modal-title">Entrar no Scrolp</span>
+        <button onclick="closeModal('modal-auth')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="segmented" style="width:100%;display:flex;">
+          <button id="auth-mode-login" class="seg-btn active" style="flex:1;" onclick="setAuthMode('login')">Entrar</button>
+          <button id="auth-mode-register" class="seg-btn" style="flex:1;" onclick="setAuthMode('register')">Criar Conta</button>
+        </div>
+        <div id="auth-error"></div>
+        <form id="auth-form">
+          <div class="field">
+            <label>Nome de usuário</label>
+            <input id="auth-username" class="input" type="text" placeholder="ex: joaosilva" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label>Senha</label>
+            <input id="auth-password" class="input" type="password" placeholder="••••••" autocomplete="current-password" required />
+          </div>
+          <button type="submit" id="auth-submit-btn" class="btn-primary" style="width:100%;">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: COMENTÁRIOS -->
+  <div id="modal-comments" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>Comentários</span>
+        <button onclick="closeModal('modal-comments')">✕</button>
+      </div>
+      <div id="comments-list" class="modal-body" style="min-height:220px;max-height:52vh;"></div>
+      <form id="comment-form" style="padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;">
+        <input id="comment-input" class="input" type="text" placeholder="Adicione um comentário..." maxlength="300" required />
+        <button type="submit" class="btn-primary">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPARTILHAR -->
+  <div id="modal-share" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>Compartilhar vídeo</span>
+        <button onclick="closeModal('modal-share')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Mensagem opcional (para envio em DM)</label>
+          <input id="share-message-input" class="input" type="text" placeholder="Olha esse vídeo!" maxlength="300" />
+        </div>
+        <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;color:var(--text-muted);">
+          Enviar para seguidor mútuo
+        </div>
+        <div id="share-mutual-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
+        <button id="share-copy-link-btn" class="btn-secondary" style="width:100%;">Copiar link do vídeo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR PERFIL -->
+  <div id="modal-edit-profile" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>Editar Perfil</span>
+        <button onclick="closeModal('modal-edit-profile')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="edit-profile-error"></div>
+        <form id="edit-profile-form">
+          <div class="field">
+            <label>Foto de perfil (arquivo de imagem)</label>
+            <input id="edit-avatar-file" class="input" type="file" accept="image/*" />
+          </div>
+          <div class="field">
+            <label>Ou URL da foto de perfil</label>
+            <input id="edit-avatar-url" class="input" type="url" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Nome de exibição</label>
+            <input id="edit-display-name" class="input" type="text" maxlength="40" required />
+          </div>
+          <div class="field">
+            <label>Bio curta</label>
+            <textarea id="edit-bio" class="textarea" rows="3" maxlength="160" placeholder="Conte algo sobre você..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Salvar alterações</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERFIL DE OUTRO CRIADOR -->
+  <div id="modal-user-profile" class="modal-backdrop">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head">
+        <span id="user-modal-title">Perfil</span>
+        <button onclick="closeModal('modal-user-profile')">✕</button>
+      </div>
+      <div id="user-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PLAYER AVULSO (vídeos do perfil / compartilhados na DM) -->
+  <div id="modal-video-player" class="modal-backdrop">
+    <div class="modal-box" style="max-width:420px;background:#000;">
+      <div class="modal-head" style="background:var(--bg-card);">
+        <span id="player-modal-author">Vídeo</span>
+        <button onclick="closeVideoPlayer()">✕</button>
+      </div>
+      <div style="position:relative;background:#000;">
+        <video id="player-modal-video" controls autoplay playsinline style="width:100%;max-height:70vh;display:block;"></video>
+        <div id="player-modal-caption" style="padding:12px 16px;font-size:0.88rem;background:var(--bg-card);"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DA API (Altere para o endereço da Wispbyte no GitHub Pages)
+    // =========================================================================
+    const API_URL = (window.location.protocol === 'file:' || window.location.origin === 'null')
+      ? 'http://localhost:3000'
+      : window.location.origin;
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO
+    // =========================================================================
+    const state = {
+      token: localStorage.getItem('scrolp_token') || '',
+      user: null,
+      activeTab: 'feed',
+      feedTab: 'foryou',
+      videos: [],
+      muted: true,
+      profileTab: 'posted',
+      inboxTab: 'notifications',
+      activeDmPartnerId: null,
+      dmPollTimer: null,
+      activeCommentVideoId: null,
+      activeShareVideoId: null,
+      selectedUploadFile: null,
+      selectedUploadDuration: 0,
+    };
+
+    // =========================================================================
+    // UTILITÁRIOS
+    // =========================================================================
+    function mediaUrl(relOrAbs) {
+      if (!relOrAbs) return '';
+      if (/^https?:\/\//i.test(relOrAbs)) return relOrAbs;
+      return `${API_URL}${relOrAbs}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function avatarHtml(user, sizePx = 38) {
+      const initial = ((user?.displayName || user?.username || 'S')[0] || 'S').toUpperCase();
+      if (user && user.avatarUrl) {
+        return `<div class="avatar" style="width:${sizePx}px;height:${sizePx}px;"><img src="${escapeHtml(mediaUrl(user.avatarUrl))}" alt="${escapeHtml(user.username)}" /></div>`;
+      }
+      return `<div class="avatar" style="width:${sizePx}px;height:${sizePx}px;">${escapeHtml(initial)}</div>`;
+    }
+
+    function formatTimeAgo(ts) {
+      const sec = Math.max(1, Math.floor((Date.now() - ts) / 1000));
+      if (sec < 60) return `${sec}s`;
+      const min = Math.floor(sec / 60);
+      if (min < 60) return `${min}m`;
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return `${hr}h`;
+      return `${Math.floor(hr / 24)}d`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    async function apiFetch(endpoint, options = {}) {
+      const headers = new Headers(options.headers || {});
+      if (state.token) {
+        headers.set('Authorization', `Bearer ${state.token}`);
+      }
+      if (!(options.body instanceof FormData) && options.body && !headers.has('Content-Type')) {
+        headers.set('Content-Type', 'application/json');
+      }
+
+      const res = await fetch(`${API_URL}${endpoint}`, { ...options, headers });
+      let data = {};
+      try {
+        data = await res.json();
+      } catch (_) {}
+
+      if (!res.ok) {
+        throw new Error(data.error || `Erro HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // =========================================================================
+    // AUTENTICAÇÃO
+    // =========================================================================
+    let authMode = 'login';
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('auth-mode-login').classList.toggle('active', mode === 'login');
+      document.getElementById('auth-mode-register').classList.toggle('active', mode === 'register');
+      document.getElementById('auth-modal-title').textContent = mode === 'login' ? 'Entrar no Scrolp' : 'Criar conta no Scrolp';
+      document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'Entrar' : 'Cadastrar';
+      document.getElementById('auth-error').innerHTML = '';
+    }
+
+    function requireLoginOrModal() {
+      if (state.user) return true;
+      setAuthMode('login');
+      openModal('modal-auth');
+      return false;
+    }
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('auth-error');
+      errBox.innerHTML = '';
+      const username = document.getElementById('auth-username').value.trim();
+      const password = document.getElementById('auth-password').value;
+
+      try {
+        const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+        const data = await apiFetch(endpoint, {
+          method: 'POST',
+          body: JSON.stringify({ username, password }),
+        });
+        state.token = data.token;
+        state.user = data.user;
+        localStorage.setItem('scrolp_token', state.token);
+        closeModal('modal-auth');
+        document.getElementById('auth-form').reset();
+        renderSidebarAuth();
+        showToast(`Bem-vindo, @${state.user.username}!`);
+        refreshCurrentView();
+        refreshInboxBadges();
+      } catch (err) {
+        errBox.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    async function loadMe() {
+      if (!state.token) {
+        state.user = null;
+        renderSidebarAuth();
+        return;
+      }
+      try {
+        const data = await apiFetch('/api/auth/me');
+        state.user = data.user;
+      } catch (_) {
+        state.token = '';
+        state.user = null;
+        localStorage.removeItem('scrolp_token');
+      }
+      renderSidebarAuth();
+    }
+
+    async function logout() {
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch (_) {}
+      state.token = '';
+      state.user = null;
+      localStorage.removeItem('scrolp_token');
+      stopDmPolling();
+      renderSidebarAuth();
+      showToast('Você saiu da conta.');
+      refreshCurrentView();
+      refreshInboxBadges();
+    }
+
+    function renderSidebarAuth() {
+      const box = document.getElementById('sidebar-auth-box');
+      if (state.user) {
+        box.innerHTML = `
+          <div class="user-chip">
+            ${avatarHtml(state.user, 36)}
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(state.user.displayName)}</div>
+              <div class="muted-text" style="font-size:0.75rem;">@${escapeHtml(state.user.username)}</div>
+            </div>
+          </div>
+          <button class="btn-secondary" style="width:100%;padding:8px;" onclick="logout()">Sair</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <button class="btn-primary" style="width:100%;" onclick="requireLoginOrModal()">Entrar / Cadastrar</button>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO ENTRE ABAS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      document.querySelectorAll('.view').forEach((v) => {
+        v.classList.toggle('active', v.id === `view-${tab}`);
+      });
+
+      if (tab !== 'feed') pauseAllFeedVideos();
+      if (tab !== 'inbox') stopDmPolling();
+
+      refreshCurrentView();
+    }
+
+    function refreshCurrentView() {
+      if (state.activeTab === 'feed') loadFeed();
+      if (state.activeTab === 'inbox') loadInbox();
+      if (state.activeTab === 'profile') loadProfileView();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // FEED VERTICAL & OBSERVER DE AUTOPLAY
+    // =========================================================================
+    let feedObserver = null;
+
+    function pauseAllFeedVideos() {
+      document.querySelectorAll('#feed-scroller video').forEach((v) => v.pause());
+    }
+
+    document.querySelectorAll('.feed-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.feedTab = btn.dataset.feedTab;
+        document.querySelectorAll('.feed-tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.feedTab === state.feedTab);
+        });
+        loadFeed();
+      });
+    });
+
+    async function loadFeed() {
+      const scroller = document.getElementById('feed-scroller');
+      scroller.innerHTML = `<div class="empty-state">Carregando vídeos...</div>`;
+      try {
+        const data = await apiFetch(`/api/feed?tab=${encodeURIComponent(state.feedTab)}`);
+        state.videos = data.videos || [];
+        renderFeed();
+      } catch (err) {
+        scroller.innerHTML = `<div class="empty-state"><div>Erro ao carregar feed: ${escapeHtml(err.message)}</div><button class="btn-primary" onclick="loadFeed()">Tentar novamente</button></div>`;
+      }
+    }
+
+    function renderFeed() {
+      const scroller = document.getElementById('feed-scroller');
+      if (feedObserver) {
+        feedObserver.disconnect();
+        feedObserver = null;
+      }
+
+      if (!state.videos.length) {
+        if (state.feedTab === 'following' && !state.user) {
+          scroller.innerHTML = `<div class="empty-state"><div>Entre na sua conta para ver vídeos de quem você segue.</div><button class="btn-primary" onclick="requireLoginOrModal()">Entrar</button></div>`;
+        } else if (state.feedTab === 'following') {
+          scroller.innerHTML = `<div class="empty-state"><div>Você ainda não segue criadores com vídeos postados.</div><button class="btn-secondary" onclick="document.querySelector('[data-feed-tab=foryou]').click()">Ir para Para Você</button></div>`;
+        } else {
+          scroller.innerHTML = `<div class="empty-state"><div>Nenhum vídeo postado ainda. Seja o primeiro!</div><button class="btn-primary" onclick="switchTab('post')">Postar vídeo</button></div>`;
+        }
+        return;
+      }
+
+      scroller.innerHTML = state.videos.map((v) => {
+        const isSelf = state.user && state.user.id === v.userId;
+        const followBadge = !isSelf
+          ? `<button class="follow-plus-btn ${v.isFollowingAuthor ? 'following' : ''}" data-follow-btn="${v.userId}" onclick="toggleFollow('${v.userId}', event)">${v.isFollowingAuthor ? '✓' : '+'}</button>`
+          : '';
+
+        return `
+          <article class="video-slide" data-video-id="${v.id}">
+            <div class="video-stage">
+              <video
+                src="${escapeHtml(mediaUrl(v.videoUrl))}"
+                loop
+                playsinline
+                preload="metadata"
+                ${state.muted ? 'muted' : ''}
+                onclick="togglePlayPause(this)"
+              ></video>
+              <div class="video-gradient"></div>
+              <div class="play-indicator">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <button class="mute-btn" onclick="toggleGlobalMute(event)" title="Alternar som">
+                ${muteIconSvg(state.muted)}
+              </button>
+
+              <div class="video-actions">
+                <div class="creator-avatar-wrap">
+                  <div onclick="openUserProfileModal('${v.userId}')">${avatarHtml(v.author, 46)}</div>
+                  ${followBadge}
+                </div>
+
+                <button class="action-btn ${v.isLiked ? 'liked' : ''}" data-like-btn="${v.id}" onclick="toggleLike('${v.id}')">
+                  <span class="action-icon-circle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="${v.isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </span>
+                  <span data-like-count="${v.id}">${v.likesCount}</span>
+                </button>
+
+                <button class="action-btn" onclick="openCommentsModal('${v.id}')">
+                  <span class="action-icon-circle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  </span>
+                  <span data-comment-count="${v.id}">${v.commentsCount}</span>
+                </button>
+
+                <button class="action-btn ${v.isSaved ? 'saved' : ''}" data-save-btn="${v.id}" onclick="toggleSave('${v.id}')">
+                  <span class="action-icon-circle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="${v.isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </span>
+                  <span data-save-count="${v.id}">${v.savesCount}</span>
+                </button>
+
+                <button class="action-btn" onclick="openShareModal('${v.id}')">
+                  <span class="action-icon-circle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  </span>
+                  <span data-share-count="${v.id}">${v.sharesCount || 0}</span>
+                </button>
+              </div>
+
+              <div class="video-meta">
+                <div class="video-author-row" onclick="openUserProfileModal('${v.userId}')">
+                  <span>@${escapeHtml(v.author.username)}</span>
+                  <span class="duration-pill">${Math.round(v.duration || 0)}s</span>
+                </div>
+                <div class="video-caption">${escapeHtml(v.caption)}</div>
+              </div>
+
+              <div class="video-progress-track" onclick="seekVideo(event, this)">
+                <div class="video-progress-fill"></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      scroller.querySelectorAll('.video-slide').forEach((slide) => {
+        const video = slide.querySelector('video');
+        const fill = slide.querySelector('.video-progress-fill');
+        const indicator = slide.querySelector('.play-indicator');
+
+        video.addEventListener('timeupdate', () => {
+          if (video.duration) {
+            fill.style.width = `${(video.currentTime / video.duration) * 100}%`;
+          }
+        });
+        video.addEventListener('pause', () => indicator.classList.add('visible'));
+        video.addEventListener('play', () => indicator.classList.remove('visible'));
+      });
+
+      feedObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target.querySelector('video');
+          if (!video) return;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.65 && state.activeTab === 'feed') {
+            video.muted = state.muted;
+            video.play().catch(() => {
+              video.muted = true;
+              state.muted = true;
+              updateAllMuteButtons();
+              video.play().catch(() => {});
+            });
+          } else {
+            video.pause();
+          }
+        });
+      }, { root: scroller, threshold: [0.25, 0.7] });
+
+      scroller.querySelectorAll('.video-slide').forEach((slide) => feedObserver.observe(slide));
+    }
+
+    function muteIconSvg(isMuted) {
+      return isMuted
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    }
+
+    function updateAllMuteButtons() {
+      document.querySelectorAll('.mute-btn').forEach((btn) => {
+        btn.innerHTML = muteIconSvg(state.muted);
+      });
+    }
+
+    function toggleGlobalMute(e) {
+      e.stopPropagation();
+      state.muted = !state.muted;
+      document.querySelectorAll('#feed-scroller video').forEach((v) => {
+        v.muted = state.muted;
+      });
+      updateAllMuteButtons();
+    }
+
+    function togglePlayPause(video) {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    }
+
+    function seekVideo(e, track) {
+      e.stopPropagation();
+      const video = track.parentElement.querySelector('video');
+      if (!video || !video.duration) return;
+      const rect = track.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      video.currentTime = ratio * video.duration;
+    }
+
+    // =========================================================================
+    // INTERAÇÕES DO FEED
+    // =========================================================================
+    async function toggleLike(videoId) {
+      if (!requireLoginOrModal()) return;
+      try {
+        const res = await apiFetch(`/api/videos/${videoId}/like`, { method: 'POST' });
+        const vid = state.videos.find((v) => v.id === videoId);
+        if (vid) {
+          vid.isLiked = res.liked;
+          vid.likesCount = res.likesCount;
+        }
+        document.querySelectorAll(`[data-like-btn="${videoId}"]`).forEach((btn) => {
+          btn.classList.toggle('liked', res.liked);
+          const svg = btn.querySelector('svg');
+          if (svg) svg.setAttribute('fill', res.liked ? 'currentColor' : 'none');
+        });
+        document.querySelectorAll(`[data-like-count="${videoId}"]`).forEach((el) => {
+          el.textContent = res.likesCount;
+        });
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function toggleSave(videoId) {
+      if (!requireLoginOrModal()) return;
+      try {
+        const res = await apiFetch(`/api/videos/${videoId}/save`, { method: 'POST' });
+        const vid = state.videos.find((v) => v.id === videoId);
+        if (vid) {
+          vid.isSaved = res.saved;
+          vid.savesCount = res.savesCount;
+        }
+        document.querySelectorAll(`[data-save-btn="${videoId}"]`).forEach((btn) => {
+          btn.classList.toggle('saved', res.saved);
+          const svg = btn.querySelector('svg');
+          if (svg) svg.setAttribute('fill', res.saved ? 'currentColor' : 'none');
+        });
+        document.querySelectorAll(`[data-save-count="${videoId}"]`).forEach((el) => {
+          el.textContent = res.savesCount;
+        });
+        showToast(res.saved ? 'Salvo nos seus favoritos!' : 'Removido dos salvos.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function toggleFollow(targetUserId, e) {
+      if (e) e.stopPropagation();
+      if (!requireLoginOrModal()) return;
+      try {
+        const res = await apiFetch(`/api/users/${targetUserId}/follow`, { method: 'POST' });
+        state.videos.forEach((v) => {
+          if (v.userId === targetUserId) v.isFollowingAuthor = res.following;
+        });
+        document.querySelectorAll(`[data-follow-btn="${targetUserId}"]`).forEach((btn) => {
+          btn.classList.toggle('following', res.following);
+          btn.textContent = res.following ? '✓' : '+';
+        });
+        showToast(res.following ? (res.isMutual ? 'Agora vocês se seguem mutuamente!' : 'Seguindo criador!') : 'Deixou de seguir.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    // COMENTÁRIOS
+    async function openCommentsModal(videoId) {
+      state.activeCommentVideoId = videoId;
+      const listEl = document.getElementById('comments-list');
+      listEl.innerHTML = '<div class="muted-text">Carregando comentários...</div>';
+      openModal('modal-comments');
+      try {
+        const data = await apiFetch(`/api/videos/${videoId}/comments`);
+        renderCommentsList(data.comments || []);
+      } catch (err) {
+        listEl.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderCommentsList(comments) {
+      const listEl = document.getElementById('comments-list');
+      if (!comments.length) {
+        listEl.innerHTML = '<div class="muted-text" style="text-align:center;padding:24px 0;">Nenhum comentário ainda. Seja o primeiro!</div>';
+        return;
+      }
+      listEl.innerHTML = comments.map((c) => `
+        <div class="comment-row">
+          ${avatarHtml(c.author, 32)}
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong style="font-size:0.84rem;">@${escapeHtml(c.author.username)}</strong>
+              <span class="muted-text" style="font-size:0.74rem;">${formatTimeAgo(c.createdAt)}</span>
+            </div>
+            <div style="font-size:0.88rem;margin-top:2px;word-break:break-word;">${escapeHtml(c.text)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('comment-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!requireLoginOrModal()) return;
+      const input = document.getElementById('comment-input');
+      const text = input.value.trim();
+      if (!text || !state.activeCommentVideoId) return;
+      try {
+        const res = await apiFetch(`/api/videos/${state.activeCommentVideoId}/comments`, {
+          method: 'POST',
+          body: JSON.stringify({ text }),
+        });
+        input.value = '';
+        const listData = await apiFetch(`/api/videos/${state.activeCommentVideoId}/comments`);
+        renderCommentsList(listData.comments || []);
+        document.querySelectorAll(`[data-comment-count="${state.activeCommentVideoId}"]`).forEach((el) => {
+          el.textContent = res.commentsCount;
+        });
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // COMPARTILHAR (MÚTUOS + LINK)
+    async function openShareModal(videoId) {
+      state.activeShareVideoId = videoId;
+      document.getElementById('share-message-input').value = '';
+      const listEl = document.getElementById('share-mutual-list');
+      openModal('modal-share');
+
+      if (!state.user) {
+        listEl.innerHTML = '<div class="muted-text">Faça login para enviar vídeos diretamente aos seus seguidores mútuos.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '<div class="muted-text">Carregando seguidores mútuos...</div>';
+      try {
+        const data = await apiFetch('/api/dms/contacts');
+        const contacts = data.contacts || [];
+        if (!contacts.length) {
+          listEl.innerHTML = '<div class="muted-text">Você ainda não possui seguidores mútuos (ambos precisam se seguir).</div>';
+        } else {
+          listEl.innerHTML = contacts.map((c) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;background:var(--bg-elevated);border-radius:10px;">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                ${avatarHtml(c.user, 34)}
+                <div style="min-width:0;">
+                  <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(c.user.displayName)}</div>
+                  <div class="muted-text" style="font-size:0.76rem;">@${escapeHtml(c.user.username)}</div>
+                </div>
+              </div>
+              <button class="btn-primary" style="padding:7px 12px;font-size:0.8rem;" onclick="sendVideoToMutual('${c.user.id}')">Enviar</button>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        listEl.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function sendVideoToMutual(partnerId) {
+      const videoId = state.activeShareVideoId;
+      if (!videoId) return;
+      const text = document.getElementById('share-message-input').value.trim();
+      try {
+        await apiFetch(`/api/dms/${partnerId}`, {
+          method: 'POST',
+          body: JSON.stringify({ videoId, text }),
+        });
+        const vid = state.videos.find((v) => v.id === videoId);
+        if (vid) {
+          vid.sharesCount = (vid.sharesCount || 0) + 1;
+          document.querySelectorAll(`[data-share-count="${videoId}"]`).forEach((el) => {
+            el.textContent = vid.sharesCount;
+          });
+        }
+        closeModal('modal-share');
+        showToast('Vídeo enviado na DM!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    document.getElementById('share-copy-link-btn').addEventListener('click', async () => {
+      const videoId = state.activeShareVideoId;
+      if (!videoId) return;
+      const vid = state.videos.find((v) => v.id === videoId);
+      const url = vid ? mediaUrl(vid.videoUrl) : window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        const res = await apiFetch(`/api/videos/${videoId}/share`, { method: 'POST' });
+        if (vid) vid.sharesCount = res.sharesCount;
+        document.querySelectorAll(`[data-share-count="${videoId}"]`).forEach((el) => {
+          el.textContent = res.sharesCount;
+        });
+        showToast('Link copiado!');
+      } catch (_) {
+        showToast('Não foi possível copiar o link.');
+      }
+    });
+
+    // =========================================================================
+    // POSTAR VÍDEO (VALIDAÇÃO <= 120s NO CLIENTE + PROGRESSO DE UPLOAD)
+    // =========================================================================
+    const fileInput = document.getElementById('video-file-input');
+    const previewWrap = document.getElementById('post-preview-wrap');
+    const previewVideo = document.getElementById('post-preview-video');
+    const durationInfo = document.getElementById('post-duration-info');
+    const postAlert = document.getElementById('post-alert');
+    const postSubmitBtn = document.getElementById('post-submit-btn');
+
+    let previewObjectUrl = null;
+
+    fileInput.addEventListener('change', () => {
+      postAlert.innerHTML = '';
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      const allowedExts = ['.mp4', '.webm', '.mov'];
+      const lowerName = file.name.toLowerCase();
+      if (!allowedExts.some((ext) => lowerName.endsWith(ext))) {
+        postAlert.innerHTML = '<div class="alert-box alert-error">Formato inválido. Escolha um arquivo .mp4, .webm ou .mov.</div>';
+        postSubmitBtn.disabled = true;
+        previewWrap.style.display = 'none';
+        return;
+      }
+
+      if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = URL.createObjectURL(file);
+      previewVideo.src = previewObjectUrl;
+      previewWrap.style.display = 'block';
+      postSubmitBtn.disabled = true;
+      durationInfo.textContent = 'Verificando duração do vídeo...';
+
+      previewVideo.onloadedmetadata = () => {
+        const dur = previewVideo.duration;
+        if (!Number.isFinite(dur) || dur <= 0) {
+          postAlert.innerHTML = '<div class="alert-box alert-error">Não foi possível ler a duração deste vídeo.</div>';
+          postSubmitBtn.disabled = true;
+          return;
+        }
+        if (dur > 120) {
+          state.selectedUploadFile = null;
+          state.selectedUploadDuration = 0;
+          postSubmitBtn.disabled = true;
+          durationInfo.textContent = `Duração detectada: ${Math.ceil(dur)}s (excede 120s)`;
+          postAlert.innerHTML = `<div class="alert-box alert-error">Vídeo bloqueado: ele tem ${Math.ceil(dur)} segundos. O limite máximo do Scrolp é 120 segundos.</div>`;
+          return;
+        }
+
+        state.selectedUploadFile = file;
+        state.selectedUploadDuration = dur;
+        durationInfo.textContent = `Duração válida: ${dur.toFixed(1)}s / 120s`;
+        postSubmitBtn.disabled = false;
+      };
+    });
+
+    postSubmitBtn.addEventListener('click', () => {
+      if (!requireLoginOrModal()) return;
+      if (!state.selectedUploadFile) return;
+
+      const caption = document.getElementById('post-caption').value.trim();
+      const formData = new FormData();
+      formData.append('video', state.selectedUploadFile);
+      formData.append('caption', caption);
+      formData.append('duration', String(state.selectedUploadDuration));
+
+      const progressArea = document.getElementById('post-progress-area');
+      const progressBar = document.getElementById('post-progress-bar');
+      const progressPct = document.getElementById('post-progress-pct');
+
+      postAlert.innerHTML = '';
+      postSubmitBtn.disabled = true;
+      progressArea.style.display = 'block';
+      progressBar.style.width = '0%';
+      progressPct.textContent = '0%';
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `${API_URL}/api/videos`);
+      xhr.setRequestHeader('Authorization', `Bearer ${state.token}`);
+
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const pct = Math.round((e.loaded / e.total) * 100);
+          progressBar.style.width = `${pct}%`;
+          progressPct.textContent = `${pct}%`;
+        }
+      };
+
+      xhr.onload = () => {
+        progressArea.style.display = 'none';
+        let data = {};
+        try { data = JSON.parse(xhr.responseText); } catch (_) {}
+
+        if (xhr.status >= 200 && xhr.status < 300) {
+          fileInput.value = '';
+          document.getElementById('post-caption').value = '';
+          previewWrap.style.display = 'none';
+          state.selectedUploadFile = null;
+          postAlert.innerHTML = '<div class="alert-box alert-ok">Vídeo publicado com sucesso!</div>';
+          showToast('Vídeo publicado!');
+          setTimeout(() => switchTab('feed'), 700);
+        } else {
+          postSubmitBtn.disabled = false;
+          postAlert.innerHTML = `<div class="alert-box alert-error">${escapeHtml(data.error || 'Erro ao publicar vídeo.')}</div>`;
+        }
+      };
+
+      xhr.onerror = () => {
+        progressArea.style.display = 'none';
+        postSubmitBtn.disabled = false;
+        postAlert.innerHTML = '<div class="alert-box alert-error">Falha de rede ao enviar vídeo.</div>';
+      };
+
+      xhr.send(formData);
+    });
+
+    // =========================================================================
+    // INBOX: NOTIFICAÇÕES DO SISTEMA + DMs MÚTUAS
+    // =========================================================================
+    document.querySelectorAll('[data-inbox-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.inboxTab = btn.dataset.inboxTab;
+        document.querySelectorAll('[data-inbox-tab]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.inboxTab === state.inboxTab);
+        });
+        document.getElementById('inbox-notifications-pane').style.display = state.inboxTab === 'notifications' ? 'block' : 'none';
+        document.getElementById('inbox-dms-pane').style.display = state.inboxTab === 'dms' ? 'block' : 'none';
+        loadInbox();
+      });
+    });
+
+    document.getElementById('mark-notifs-read-btn').addEventListener('click', async () => {
+      if (!requireLoginOrModal()) return;
+      try {
+        await apiFetch('/api/notifications/read', { method: 'POST' });
+        loadNotifications();
+        refreshInboxBadges();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    async function loadInbox() {
+      if (!state.user) {
+        document.getElementById('inbox-notifications-pane').innerHTML = `
+          <div class="card" style="text-align:center;padding:32px;">
+            <p class="muted-text" style="margin-bottom:14px;">Entre na sua conta para ver notificações do sistema e DMs mútuas.</p>
+            <button class="btn-primary" onclick="requireLoginOrModal()">Entrar / Criar Conta</button>
+          </div>`;
+        document.getElementById('dm-contacts-list').innerHTML = '';
+        return;
+      }
+      if (state.inboxTab === 'notifications') {
+        stopDmPolling();
+        await loadNotifications();
+      } else {
+        await loadDmContacts();
+      }
+    }
+
+    async function loadNotifications() {
+      const pane = document.getElementById('inbox-notifications-pane');
+      try {
+        const data = await apiFetch('/api/notifications');
+        const list = data.notifications || [];
+        if (!list.length) {
+          pane.innerHTML = '<div class="card muted-text" style="text-align:center;padding:28px;">Nenhuma notificação por enquanto.</div>';
+          return;
+        }
+        pane.innerHTML = list.map((n) => `
+          <div class="notif-item ${n.type === 'system' ? 'system' : ''} ${!n.read ? 'unread' : ''}">
+            <div style="flex-shrink:0;">
+              ${n.type === 'system'
+                ? '<div class="brand-logo" style="width:36px;height:36px;font-size:0.9rem;">★</div>'
+                : avatarHtml(n.actor || { username: 'S' }, 36)}
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+                <strong style="font-size:0.92rem;">${n.type === 'system' ? 'Sistema: ' : ''}${escapeHtml(n.title)}</strong>
+                <span class="muted-text" style="font-size:0.75rem;">${formatTimeAgo(n.createdAt)}</span>
+              </div>
+              <div style="font-size:0.88rem;color:#e4e4e7;margin-top:4px;">${escapeHtml(n.message)}</div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        pane.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function loadDmContacts() {
+      const listEl = document.getElementById('dm-contacts-list');
+      try {
+        const data = await apiFetch('/api/dms/contacts');
+        const contacts = data.contacts || [];
+        if (!contacts.length) {
+          listEl.innerHTML = `<div class="muted-text" style="padding:18px;text-align:center;line-height:1.45;">Nenhum contato elegível.<br/><br/>DMs funcionam apenas entre usuários que se seguem mutuamente.</div>`;
+          return;
+        }
+        listEl.innerHTML = contacts.map((c) => {
+          const preview = c.lastMessage
+            ? (c.lastMessage.hasVideo ? '📹 Vídeo compartilhado' : c.lastMessage.text)
+            : 'Toque para conversar';
+          return `
+            <button class="dm-contact-row ${state.activeDmPartnerId === c.user.id ? 'active' : ''}" onclick="openDmConversation('${c.user.id}')">
+              ${avatarHtml(c.user, 38)}
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.user.displayName)}</strong>
+                  ${c.unreadCount > 0 ? `<span class="nav-badge" style="position:static;">${c.unreadCount}</span>` : ''}
+                </div>
+                <div class="muted-text" style="font-size:0.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(preview)}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      } catch (err) {
+        listEl.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function stopDmPolling() {
+      if (state.dmPollTimer) {
+        clearInterval(state.dmPollTimer);
+        state.dmPollTimer = null;
+      }
+    }
+
+    document.getElementById('dm-back-btn').addEventListener('click', () => {
+      document.getElementById('dm-layout').classList.remove('chat-open');
+      stopDmPolling();
+    });
+
+    async function openDmConversation(partnerId) {
+      state.activeDmPartnerId = partnerId;
+      document.getElementById('dm-layout').classList.add('chat-open');
+      document.getElementById('dm-compose-form').style.display = 'flex';
+      await fetchAndRenderDmMessages(true);
+      loadDmContacts();
+
+      stopDmPolling();
+      state.dmPollTimer = setInterval(() => {
+        if (state.activeTab === 'inbox' && state.inboxTab === 'dms' && state.activeDmPartnerId === partnerId) {
+          fetchAndRenderDmMessages(false);
+        }
+      }, 2500);
+    }
+
+    async function fetchAndRenderDmMessages(scrollToBottom) {
+      if (!state.activeDmPartnerId) return;
+      try {
+        const data = await apiFetch(`/api/dms/${state.activeDmPartnerId}`);
+        document.getElementById('dm-partner-title').innerHTML = `<strong>${escapeHtml(data.partner.displayName)}</strong> <span class="muted-text">@${escapeHtml(data.partner.username)}</span>`;
+        const scrollEl = document.getElementById('dm-messages-scroll');
+        const wasAtBottom = scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight < 60;
+
+        const msgs = data.messages || [];
+        if (!msgs.length) {
+          scrollEl.innerHTML = '<div class="muted-text" style="text-align:center;margin:auto;">Diga olá para iniciar a conversa!</div>';
+          return;
+        }
+
+        scrollEl.innerHTML = msgs.map((m) => {
+          const isMe = m.fromId === state.user.id;
+          const videoCard = m.sharedVideo
+            ? `
+              <div class="shared-video-card" onclick="openVideoPlayer('${escapeHtml(mediaUrl(m.sharedVideo.videoUrl))}', '@${escapeHtml(m.sharedVideo.author.username)}', '${escapeHtml(m.sharedVideo.caption)}')">
+                <video src="${escapeHtml(mediaUrl(m.sharedVideo.videoUrl))}" muted playsinline preload="metadata"></video>
+                <div class="shared-video-info">
+                  <strong>@${escapeHtml(m.sharedVideo.author.username)}</strong>
+                  <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.sharedVideo.caption || 'Assistir vídeo')}</div>
+                </div>
+              </div>
+            `
+            : '';
+          return `
+            <div class="dm-bubble ${isMe ? 'me' : 'them'}">
+              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
+              ${videoCard}
+            </div>
+          `;
+        }).join('');
+
+        if (scrollToBottom || wasAtBottom) {
+          scrollEl.scrollTop = scrollEl.scrollHeight;
+        }
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    document.getElementById('dm-compose-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.activeDmPartnerId) return;
+      const input = document.getElementById('dm-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      try {
+        await apiFetch(`/api/dms/${state.activeDmPartnerId}`, {
+          method: 'POST',
+          body: JSON.stringify({ text }),
+        });
+        await fetchAndRenderDmMessages(true);
+        loadDmContacts();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    async function refreshInboxBadges() {
+      const badges = [
+        document.getElementById('sidebar-inbox-badge'),
+        document.getElementById('mobile-inbox-badge'),
+      ];
+      if (!state.user) {
+        badges.forEach((b) => (b.style.display = 'none'));
+        return;
+      }
+      try {
+        const [notifRes, dmRes] = await Promise.all([
+          apiFetch('/api/notifications'),
+          apiFetch('/api/dms/contacts'),
+        ]);
+        const dmUnread = (dmRes.contacts || []).reduce((acc, c) => acc + (c.unreadCount || 0), 0);
+        const total = (notifRes.unreadCount || 0) + dmUnread;
+        badges.forEach((b) => {
+          b.textContent = total > 99 ? '99+' : String(total);
+          b.style.display = total > 0 ? 'inline-block' : 'none';
+        });
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // PERFIL PRÓPRIO & EDIÇÃO
+    // =========================================================================
+    async function loadProfileView() {
+      const container = document.getElementById('profile-container');
+      if (!state.user) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center;padding:38px 20px;">
+            <h2 style="margin-bottom:8px;">Seu Perfil no Scrolp</h2>
+            <p class="muted-text" style="margin-bottom:18px;">Entre ou crie uma conta apenas com username e senha.</p>
+            <button class="btn-primary" onclick="requireLoginOrModal()">Entrar / Criar Conta</button>
+          </div>`;
+        return;
+      }
+
+      try {
+        const [meData, vidsData] = await Promise.all([
+          apiFetch('/api/auth/me'),
+          apiFetch(`/api/users/${state.user.id}/videos?tab=${state.profileTab}`),
+        ]);
+        state.user = meData.user;
+        renderSidebarAuth();
+
+        const u = state.user;
+        const videos = vidsData.videos || [];
+
+        container.innerHTML = `
+          <div class="profile-header">
+            ${avatarHtml(u, 84)}
+            <div>
+              <h2 style="font-size:1.25rem;">${escapeHtml(u.displayName)}</h2>
+              <div class="muted-text">@${escapeHtml(u.username)}</div>
+            </div>
+            ${u.bio ? `<p style="font-size:0.9rem;max-width:440px;">${escapeHtml(u.bio)}</p>` : ''}
+            <div class="profile-stats">
+              <div class="stat-box"><strong>${u.followingCount}</strong><span>Seguindo</span></div>
+              <div class="stat-box"><strong>${u.followersCount}</strong><span>Seguidores</span></div>
+              <div class="stat-box"><strong>${u.totalLikes}</strong><span>Curtidas</span></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <button class="btn-secondary" onclick="openEditProfileModal()">Editar Perfil</button>
+              <button class="btn-danger" onclick="logout()">Sair</button>
+            </div>
+          </div>
+
+          <div class="segmented">
+            <button class="seg-btn ${state.profileTab === 'posted' ? 'active' : ''}" onclick="switchProfileTab('posted')">Meus Vídeos</button>
+            <button class="seg-btn ${state.profileTab === 'saved' ? 'active' : ''}" onclick="switchProfileTab('saved')">Vídeos Salvos</button>
+          </div>
+
+          ${videos.length ? `
+            <div class="video-grid">
+              ${videos.map((v) => `
+                <div class="grid-tile" onclick="openVideoPlayer('${escapeHtml(mediaUrl(v.videoUrl))}', '@${escapeHtml(v.author.username)}', '${escapeHtml(v.caption)}')">
+                  ${state.profileTab === 'posted' ? `<button class="grid-del-btn" onclick="deleteMyVideo('${v.id}', event)">Excluir</button>` : ''}
+                  <video src="${escapeHtml(mediaUrl(v.videoUrl))}" muted playsinline preload="metadata"></video>
+                  <div class="grid-tile-overlay">
+                    <span>♥ ${v.likesCount}</span>
+                    <span>${Math.round(v.duration || 0)}s</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<div class="card muted-text" style="text-align:center;padding:28px;">Nenhum vídeo nesta aba.</div>`}
+        `;
+      } catch (err) {
+        container.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function switchProfileTab(tab) {
+      state.profileTab = tab;
+      loadProfileView();
+    }
+
+    async function deleteMyVideo(videoId, e) {
+      e.stopPropagation();
+      if (!confirm('Deseja excluir este vídeo permanentemente?')) return;
+      try {
+        await apiFetch(`/api/videos/${videoId}`, { method: 'DELETE' });
+        showToast('Vídeo excluído.');
+        loadProfileView();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function openEditProfileModal() {
+      if (!state.user) return;
+      document.getElementById('edit-profile-error').innerHTML = '';
+      document.getElementById('edit-avatar-file').value = '';
+      document.getElementById('edit-avatar-url').value = state.user.avatarUrl || '';
+      document.getElementById('edit-display-name').value = state.user.displayName || state.user.username;
+      document.getElementById('edit-bio').value = state.user.bio || '';
+      openModal('modal-edit-profile');
+    }
+
+    document.getElementById('edit-profile-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('edit-profile-error');
+      errBox.innerHTML = '';
+
+      const formData = new FormData();
+      const file = document.getElementById('edit-avatar-file').files[0];
+      if (file) {
+        formData.append('avatar', file);
+      } else {
+        formData.append('avatarUrl', document.getElementById('edit-avatar-url').value.trim());
+      }
+      formData.append('displayName', document.getElementById('edit-display-name').value.trim());
+      formData.append('bio', document.getElementById('edit-bio').value.trim());
+
+      try {
+        const res = await apiFetch('/api/profile', { method: 'PUT', body: formData });
+        state.user = res.user;
+        closeModal('modal-edit-profile');
+        showToast('Perfil atualizado!');
+        loadProfileView();
+      } catch (err) {
+        errBox.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    // =========================================================================
+    // PERFIL DE OUTRO CRIADOR & PLAYER MODAL
+    // =========================================================================
+    async function openUserProfileModal(userId) {
+      if (state.user && state.user.id === userId) {
+        switchTab('profile');
+        return;
+      }
+      const body = document.getElementById('user-modal-body');
+      body.innerHTML = '<div class="muted-text">Carregando perfil...</div>';
+      openModal('modal-user-profile');
+
+      try {
+        const [uData, vData] = await Promise.all([
+          apiFetch(`/api/users/${userId}`),
+          apiFetch(`/api/users/${userId}/videos?tab=posted`),
+        ]);
+        const u = uData.user;
+        const vids = vData.videos || [];
+        document.getElementById('user-modal-title').textContent = `@${u.username}`;
+
+        body.innerHTML = `
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:16px;">
+            ${avatarHtml(u, 72)}
+            <strong>${escapeHtml(u.displayName)}</strong>
+            <div class="muted-text">@${escapeHtml(u.username)} ${u.isMutual ? '• Seguem-se mutuamente' : ''}</div>
+            ${u.bio ? `<p style="font-size:0.86rem;">${escapeHtml(u.bio)}</p>` : ''}
+            <div class="profile-stats">
+              <div class="stat-box"><strong>${u.followingCount}</strong><span>Seguindo</span></div>
+              <div class="stat-box"><strong>${u.followersCount}</strong><span>Seguidores</span></div>
+              <div class="stat-box"><strong>${u.totalLikes}</strong><span>Curtidas</span></div>
+            </div>
+            <button class="btn-primary" onclick="toggleFollowFromModal('${u.id}')">
+              ${u.isFollowing ? 'Seguindo (Deixar de seguir)' : 'Seguir'}
+            </button>
+          </div>
+          <div class="video-grid">
+            ${vids.map((v) => `
+              <div class="grid-tile" onclick="openVideoPlayer('${escapeHtml(mediaUrl(v.videoUrl))}', '@${escapeHtml(v.author.username)}', '${escapeHtml(v.caption)}')">
+                <video src="${escapeHtml(mediaUrl(v.videoUrl))}" muted playsinline preload="metadata"></video>
+                <div class="grid-tile-overlay"><span>♥ ${v.likesCount}</span><span>${Math.round(v.duration || 0)}s</span></div>
+              </div>
+            `).join('') || '<div class="muted-text">Sem vídeos postados.</div>'}
+          </div>
+        `;
+      } catch (err) {
+        body.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function toggleFollowFromModal(userId) {
+      await toggleFollow(userId);
+      openUserProfileModal(userId);
+    }
+
+    function openVideoPlayer(src, authorLabel, caption) {
+      const video = document.getElementById('player-modal-video');
+      document.getElementById('player-modal-author').textContent = authorLabel;
+      document.getElementById('player-modal-caption').textContent = caption || '';
+      video.src = src;
+      openModal('modal-video-player');
+      video.play().catch(() => {});
+    }
+
+    function closeVideoPlayer() {
+      const video = document.getElementById('player-modal-video');
+      video.pause();
+      video.src = '';
+      closeModal('modal-video-player');
+    }
+
+    // Fechar modais clicando fora
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          if (backdrop.id === 'modal-video-player') closeVideoPlayer();
+          else closeModal(backdrop.id);
+        }
+      });
+    });
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    (async function init() {
+      await loadMe();
+      loadFeed();
+      refreshInboxBadges();
+      setInterval(refreshInboxBadges, 15000);
+    })();
+  </script>
+</body>
+</html>
+>>>>>>> 04d1d32 (Primeiro release apenas para developers.)

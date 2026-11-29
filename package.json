@@ -1,0 +1,27 @@
+{
+  "name": "scrolp",
+  "version": "1.0.0",
+  "description": "Scrolp - Plataforma open-source leve e limpa de vídeos curtos estilo TikTok",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "scrolp",
+    "short-video",
+    "tiktok-alternative",
+    "open-source",
+    "express",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
