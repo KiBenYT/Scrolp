@@ -2004,7 +2004,7 @@
       if (/^https?:\/\//i.test(relOrAbs)) return relOrAbs;
       return `${API_URL}${relOrAbs}`;
     }
-
+    
     function escapeHtml(str) {
       return String(str || '')
       .replace(/&/g, '&')
