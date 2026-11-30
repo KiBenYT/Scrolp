@@ -306,7 +306,7 @@
       height: 100%;
       max-width: 470px;
       margin: 0 auto;
-      background: #050507;
+      background: #000;
       overflow: hidden;
     }
 
@@ -326,6 +326,12 @@
       object-fit: cover;
       display: block;
       background: #000;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .video-stage video.video-ready {
+      opacity: 1;
     }
 
     .video-stage video.fit-contain {
@@ -502,12 +508,12 @@
     .video-actions {
       position: absolute;
       right: 12px;
-      bottom: 72px;
+      bottom: 60px;
       z-index: 16;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 13px;
     }
 
     .creator-avatar-wrap {
@@ -577,6 +583,87 @@
 
     .action-btn.saved .action-icon-circle {
       color: #facc15;
+    }
+
+    .action-btn.reposted .action-icon-circle {
+      color: var(--accent-2);
+    }
+
+    .repost-header-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .repost-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0, 242, 234, 0.16);
+      border: 1px solid rgba(0, 242, 234, 0.35);
+      color: #67e8f9;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+
+    .repost-badge:hover {
+      background: rgba(0, 242, 234, 0.25);
+    }
+
+    .repost-remove-inline-btn {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 0.7rem;
+      font-weight: 700;
+      transition: background 0.14s;
+    }
+
+    .repost-remove-inline-btn:hover {
+      background: rgba(239, 68, 68, 0.38);
+    }
+
+    .repost-comment-text {
+      font-size: 0.9rem;
+      line-height: 1.35;
+      color: #fff;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .repost-origin-box {
+      background: rgba(12, 12, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .repost-preview-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .repost-preview-thumb {
+      width: 56px;
+      height: 76px;
+      border-radius: 8px;
+      flex-shrink: 0;
     }
 
     .video-meta {
@@ -934,27 +1021,203 @@
       gap: 10px;
     }
 
+    .dm-msg-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .dm-msg-row.me {
+      justify-content: flex-end;
+    }
+
+    .dm-msg-row.them {
+      justify-content: flex-start;
+    }
+
+    .dm-reply-hover-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transition: opacity 0.14s, background 0.14s, color 0.14s;
+      flex-shrink: 0;
+    }
+
+    .dm-msg-row:hover .dm-reply-hover-btn,
+    .dm-reply-hover-btn:focus-visible {
+      opacity: 1;
+    }
+
+    .dm-reply-hover-btn:hover {
+      background: rgba(0, 242, 234, 0.16);
+      color: var(--accent-2);
+    }
+
     .dm-bubble {
-      max-width: 78%;
+      position: relative;
+      max-width: 75%;
       padding: 10px 13px;
       border-radius: 14px;
       font-size: 0.9rem;
       line-height: 1.4;
       word-break: break-word;
+      cursor: pointer;
     }
 
     .dm-bubble.me {
-      align-self: flex-end;
       background: var(--accent);
       color: #fff;
       border-bottom-right-radius: 4px;
     }
 
     .dm-bubble.them {
-      align-self: flex-start;
       background: #27272f;
       color: var(--text);
       border-bottom-left-radius: 4px;
+    }
+
+    .dm-bubble.highlight-flash {
+      animation: dmHighlightFlash 1.15s ease;
+    }
+
+    @keyframes dmHighlightFlash {
+      0%, 100% { box-shadow: none; }
+      30% { box-shadow: 0 0 0 2px var(--accent-2), 0 0 18px rgba(0, 242, 234, 0.45); }
+    }
+
+    .dm-reply-quote {
+      background: rgba(0, 0, 0, 0.28);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background 0.14s;
+    }
+
+    .dm-reply-quote:hover {
+      background: rgba(0, 0, 0, 0.42);
+    }
+
+    .dm-reply-quote-author {
+      font-weight: 700;
+      color: #67e8f9;
+      margin-bottom: 1px;
+    }
+
+    .dm-reply-quote-text {
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+
+    .dm-reply-preview {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      flex-shrink: 0;
+    }
+
+    .dm-reply-preview.show {
+      display: flex;
+    }
+
+    .dm-reply-preview-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dm-reply-preview-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .dm-reply-preview-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dm-reply-cancel-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      transition: background 0.14s;
+    }
+
+    .dm-reply-cancel-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Thumbnails de Vídeo Reais (primeiro frame) */
+    .video-thumb-box {
+      position: relative;
+      width: 100%;
+      background: #0d0d12;
+      overflow: hidden;
+    }
+
+    .video-thumb-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0c0c10 0%, #16161f 50%, #0c0c10 100%);
+      transition: opacity 0.2s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .video-thumb-box.thumb-ready::before {
+      opacity: 0;
+    }
+
+    .video-thumb-box .video-thumb-el {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0d0d12;
+      pointer-events: none;
+    }
+
+    .thumb-fallback-icon {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.5);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .video-thumb-box.thumb-fallback .thumb-fallback-icon {
+      display: flex;
     }
 
     .shared-video-card {
@@ -964,14 +1227,26 @@
       border-radius: 10px;
       overflow: hidden;
       cursor: pointer;
-      width: 200px;
+      width: 210px;
     }
 
-    .shared-video-card video {
-      width: 100%;
+    .shared-video-card .video-thumb-box {
       height: 140px;
-      object-fit: cover;
-      display: block;
+    }
+
+    .shared-video-play-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(9, 9, 11, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      z-index: 3;
       pointer-events: none;
     }
 
@@ -986,6 +1261,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     /* ===================== PERFIL ===================== */
@@ -1045,29 +1321,59 @@
     .grid-tile {
       position: relative;
       aspect-ratio: 9 / 14;
-      background: #000;
+      background: #0d0d12;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
       cursor: pointer;
     }
 
-    .grid-tile video {
+    .grid-tile .video-thumb-box {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+    }
+
+    .grid-repost-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(9, 9, 11, 0.8);
+      border: 1px solid rgba(0, 242, 234, 0.45);
+      color: #67e8f9;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      z-index: 4;
       pointer-events: none;
+    }
+
+    .grid-repost-caption {
+      font-size: 0.72rem;
+      color: #e4e4e7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
     }
 
     .grid-tile-overlay {
       position: absolute;
       inset: auto 0 0 0;
       padding: 20px 8px 8px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.75rem;
+      z-index: 4;
+    }
+
+    .grid-tile-stats {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      gap: 4px;
     }
 
     .grid-del-btn {
@@ -1238,6 +1544,23 @@
       align-items: flex-start;
     }
 
+    .comment-author-trigger {
+      cursor: pointer;
+    }
+
+    .comment-author-name {
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .comment-author-name:hover {
+      text-decoration: underline;
+    }
+
+    .reply-like-btn {
+      padding-top: 0;
+    }
+
     .muted-text {
       color: var(--text-muted);
       font-size: 0.85rem;
@@ -1356,6 +1679,7 @@
                   <span id="dm-partner-title" class="muted-text">Selecione um amigo mútuo para conversar</span>
                 </div>
                 <div id="dm-messages-scroll" class="dm-messages-scroll"></div>
+                <div id="dm-reply-preview" class="dm-reply-preview"></div>
                 <form id="dm-compose-form" class="dm-compose" style="display:none;">
                   <input id="dm-input" class="input" type="text" placeholder="Escreva uma mensagem..." maxlength="1000" />
                   <button type="submit" class="btn-primary">Enviar</button>
@@ -1445,6 +1769,10 @@
         <button onclick="closeModal('modal-share')">✕</button>
       </div>
       <div class="modal-body">
+        <button id="share-repost-btn" class="btn-primary" style="width:100%;margin-bottom:14px;gap:8px;" onclick="openRepostFromShare()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          Repostar vídeo
+        </button>
         <div class="field">
           <label>Mensagem opcional (para envio em DM)</label>
           <input id="share-message-input" class="input" type="text" placeholder="Olha esse vídeo!" maxlength="300" />
@@ -1454,6 +1782,27 @@
         </div>
         <div id="share-mutual-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
         <button id="share-copy-link-btn" class="btn-secondary" style="width:100%;">Copiar link do vídeo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REPOST -->
+  <div id="modal-repost" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>Repostar Vídeo</span>
+        <button onclick="closeModal('modal-repost')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="repost-preview-area"></div>
+        <div class="field">
+          <label for="repost-text-input">Texto / legenda do repost (opcional)</label>
+          <textarea id="repost-text-input" class="textarea" rows="3" maxlength="300" placeholder="Escreva algo sobre este vídeo (ou deixe em branco para apenas repostar)..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" style="flex:1;" onclick="closeModal('modal-repost')">Cancelar</button>
+          <button type="button" id="repost-confirm-btn" class="btn-primary" style="flex:1;" onclick="submitRepost()">Repostar</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1508,8 +1857,9 @@
         <span id="player-modal-author">Vídeo</span>
         <button onclick="closeVideoPlayer()">✕</button>
       </div>
+      <div id="player-modal-repost-info" style="display:none;padding:10px 16px;background:var(--bg-elevated);border-bottom:1px solid var(--border);font-size:0.84rem;"></div>
       <div style="position:relative;background:#000;">
-        <video id="player-modal-video" controls autoplay playsinline style="width:100%;max-height:70vh;display:block;object-fit:contain;background:#000;"></video>
+        <video id="player-modal-video" controls autoplay playsinline poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=" style="width:100%;max-height:70vh;display:block;object-fit:contain;background:#000;opacity:0;transition:opacity 0.16s ease;"></video>
         <div id="player-modal-caption" style="padding:12px 16px;font-size:0.88rem;background:var(--bg-card);"></div>
       </div>
     </div>
@@ -1522,6 +1872,9 @@
     const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
       ? 'http://localhost:3000'
       : 'https://servidorscrolpv1.wispbyte.app';
+
+    const DARK_POSTER_URL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+    const videoThumbCache = new Map();
 
     // =========================================================================
     // ESTADO DA APLICAÇÃO
@@ -1537,11 +1890,18 @@
       inboxTab: 'notifications',
       activeDmPartnerId: null,
       dmPollTimer: null,
+      dmMessages: [],
+      dmPartner: null,
+      dmReplyTarget: null,
+      lastDmSignature: '',
       activeCommentVideoId: null,
       currentComments: [],
       expandedReplyIds: new Set(),
       openReplyCommentId: null,
       activeShareVideoId: null,
+      activeRepostVideoId: null,
+      profileVideos: [],
+      modalUserVideos: [],
       selectedUploadFile: null,
       selectedUploadDuration: 0,
     };
@@ -1549,6 +1909,96 @@
     // =========================================================================
     // UTILITÁRIOS
     // =========================================================================
+    function appendVideoTimeFragment(url) {
+      if (!url) return '';
+      return url.includes('#') ? url : `${url}#t=0.1`;
+    }
+
+    function videoThumbBoxHtml(videoUrl, extraClass = '', extraInnerHtml = '') {
+      const fullUrl = mediaUrl(videoUrl);
+      const cached = videoThumbCache.get(fullUrl) || '';
+      const readyClass = cached ? 'thumb-ready' : '';
+      const poster = cached || DARK_POSTER_URL;
+      return `
+        <div class="video-thumb-box ${readyClass} ${extraClass}">
+          <video class="video-thumb-el" data-thumb-src="${escapeHtml(fullUrl)}" poster="${escapeHtml(poster)}" muted playsinline preload="metadata"></video>
+          <div class="thumb-fallback-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          ${extraInnerHtml}
+        </div>
+      `;
+    }
+
+    function captureVideoThumbToCache(videoEl, rawUrl) {
+      if (!rawUrl || videoThumbCache.has(rawUrl)) return;
+      if (!videoEl.videoWidth || !videoEl.videoHeight) return;
+      try {
+        const w = Math.min(280, videoEl.videoWidth);
+        const h = Math.max(1, Math.round((w / videoEl.videoWidth) * videoEl.videoHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(videoEl, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+        if (dataUrl && dataUrl.startsWith('data:image/')) {
+          videoThumbCache.set(rawUrl, dataUrl);
+        }
+      } catch (_) {}
+    }
+
+    function hydrateVideoThumbnails(rootEl = document) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll('.video-thumb-el[data-thumb-src]').forEach((vid) => {
+        if (vid.dataset.thumbBound === '1') return;
+        vid.dataset.thumbBound = '1';
+        const rawUrl = vid.dataset.thumbSrc;
+        const box = vid.closest('.video-thumb-box');
+        if (!rawUrl) {
+          if (box) box.classList.add('thumb-ready', 'thumb-fallback');
+          return;
+        }
+
+        const cached = videoThumbCache.get(rawUrl);
+        if (cached) {
+          vid.poster = cached;
+          if (box) box.classList.add('thumb-ready');
+          return;
+        }
+
+        const markReady = () => {
+          if (vid.videoWidth > 0 && vid.readyState >= 2) {
+            if (box) {
+              box.classList.add('thumb-ready');
+              box.classList.remove('thumb-fallback');
+            }
+            captureVideoThumbToCache(vid, rawUrl);
+          }
+        };
+
+        vid.addEventListener('loadedmetadata', () => {
+          const dur = Number(vid.duration);
+          const targetTime = Number.isFinite(dur) && dur > 0 ? Math.min(0.1, dur * 0.1) : 0.1;
+          try {
+            if (vid.currentTime < 0.05) vid.currentTime = targetTime;
+          } catch (_) {}
+        }, { once: true });
+
+        vid.addEventListener('loadeddata', markReady, { once: true });
+        vid.addEventListener('seeked', markReady, { once: true });
+        vid.addEventListener('error', () => {
+          if (box) {
+            box.classList.add('thumb-ready', 'thumb-fallback');
+          }
+        }, { once: true });
+
+        vid.preload = 'auto';
+        vid.src = appendVideoTimeFragment(rawUrl);
+      });
+    }
+
     function mediaUrl(relOrAbs) {
       if (!relOrAbs) return '';
       if (/^https?:\/\//i.test(relOrAbs)) return relOrAbs;
@@ -1557,11 +2007,11 @@
 
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function avatarHtml(user, sizePx = 38) {
@@ -1798,20 +2248,56 @@
         return;
       }
 
-      scroller.innerHTML = state.videos.map((v) => {
+      scroller.innerHTML = state.videos.map((v, idx) => {
         const isSelf = state.user && state.user.id === v.userId;
         const followBadge = !isSelf
           ? `<button class="follow-plus-btn ${v.isFollowingAuthor ? 'following' : ''}" data-follow-btn="${v.userId}" onclick="toggleFollow('${v.userId}', event)">${v.isFollowingAuthor ? '✓' : '+'}</button>`
           : '';
+        const slideKey = v.repostId || v.id;
+        const preloadMode = idx < 2 ? 'auto' : 'metadata';
+        const isOwnRepost = Boolean(v.isRepost && state.user && v.repostedBy && v.repostedBy.id === state.user.id && v.repostId);
+
+        const repostHeaderHtml = v.isRepost && v.repostedBy
+          ? `
+            <div class="repost-header-row">
+              <div class="repost-badge" onclick="openUserProfileModal('${v.repostedBy.id}')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                <span>Repostado por @${escapeHtml(v.repostedBy.username)}</span>
+              </div>
+              ${isOwnRepost ? `<button type="button" class="repost-remove-inline-btn" onclick="deleteMyRepost('${v.repostId}', event, true)">Remover</button>` : ''}
+            </div>
+            ${v.repostText ? `<div class="repost-comment-text">${escapeHtml(v.repostText)}</div>` : ''}
+          `
+          : '';
+
+        const metaInnerHtml = v.isRepost
+          ? `
+            ${repostHeaderHtml}
+            <div class="repost-origin-box">
+              <div class="video-author-row" onclick="openUserProfileModal('${v.userId}')" style="font-size:0.88rem;">
+                <span>@${escapeHtml(v.author.username)}</span>
+                <span class="duration-pill">${Math.round(v.duration || 0)}s</span>
+              </div>
+              ${v.caption ? `<div class="video-caption" style="font-size:0.82rem;color:#e4e4e7;">${escapeHtml(v.caption)}</div>` : ''}
+            </div>
+          `
+          : `
+            <div class="video-author-row" onclick="openUserProfileModal('${v.userId}')">
+              <span>@${escapeHtml(v.author.username)}</span>
+              <span class="duration-pill">${Math.round(v.duration || 0)}s</span>
+            </div>
+            <div class="video-caption">${escapeHtml(v.caption)}</div>
+          `;
 
         return `
-          <article class="video-slide" data-video-id="${v.id}">
+          <article class="video-slide" data-video-id="${v.id}" data-feed-key="${escapeHtml(slideKey)}" data-user-paused="false">
             <div class="video-stage">
               <video
                 src="${escapeHtml(mediaUrl(v.videoUrl))}"
+                poster="${DARK_POSTER_URL}"
                 loop
                 playsinline
-                preload="metadata"
+                preload="${preloadMode}"
                 ${state.muted ? 'muted' : ''}
                 onclick="togglePlayPause(this)"
               ></video>
@@ -1856,6 +2342,13 @@
                   <span data-save-count="${v.id}">${v.savesCount}</span>
                 </button>
 
+                <button class="action-btn ${v.isReposted ? 'reposted' : ''}" data-repost-btn="${v.id}" onclick="openRepostModal('${v.id}')" title="Repostar vídeo">
+                  <span class="action-icon-circle">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                  </span>
+                  <span data-repost-count="${v.id}">${v.repostsCount || 0}</span>
+                </button>
+
                 <button class="action-btn" onclick="openShareModal('${v.id}')">
                   <span class="action-icon-circle">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -1865,11 +2358,7 @@
               </div>
 
               <div class="video-meta">
-                <div class="video-author-row" onclick="openUserProfileModal('${v.userId}')">
-                  <span>@${escapeHtml(v.author.username)}</span>
-                  <span class="duration-pill">${Math.round(v.duration || 0)}s</span>
-                </div>
-                <div class="video-caption">${escapeHtml(v.caption)}</div>
+                ${metaInnerHtml}
               </div>
 
               <div class="video-progress-track" onclick="seekVideo(event, this)">
@@ -1886,23 +2375,44 @@
         const fill = slide.querySelector('.video-progress-fill');
         const indicator = slide.querySelector('.play-indicator');
 
+        const markVideoReady = () => {
+          video.classList.add('video-ready');
+        };
+
         video.addEventListener('loadedmetadata', () => applyVideoAspectFit(video, stage));
+        video.addEventListener('loadeddata', markVideoReady);
+        video.addEventListener('playing', () => {
+          markVideoReady();
+          slide.dataset.userPaused = 'false';
+          indicator.classList.remove('visible');
+        });
         if (video.readyState >= 1) applyVideoAspectFit(video, stage);
+        if (video.readyState >= 2) markVideoReady();
 
         video.addEventListener('timeupdate', () => {
           if (video.duration) {
             fill.style.width = `${(video.currentTime / video.duration) * 100}%`;
           }
         });
-        video.addEventListener('pause', () => indicator.classList.add('visible'));
-        video.addEventListener('play', () => indicator.classList.remove('visible'));
+        video.addEventListener('pause', () => {
+          if (slide.dataset.userPaused === 'true') {
+            indicator.classList.add('visible');
+          } else {
+            indicator.classList.remove('visible');
+          }
+        });
       });
 
       feedObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          const video = entry.target.querySelector('video');
+          const slide = entry.target;
+          const video = slide.querySelector('video');
+          const indicator = slide.querySelector('.play-indicator');
           if (!video) return;
           if (entry.isIntersecting && entry.intersectionRatio >= 0.65 && state.activeTab === 'feed') {
+            slide.dataset.userPaused = 'false';
+            if (indicator) indicator.classList.remove('visible');
+            video.preload = 'auto';
             video.muted = state.muted;
             video.play().catch(() => {
               video.muted = true;
@@ -1910,7 +2420,12 @@
               updateAllMuteButtons();
               video.play().catch(() => {});
             });
+            const nextSlide = slide.nextElementSibling;
+            const nextVid = nextSlide ? nextSlide.querySelector('video') : null;
+            if (nextVid && nextVid.preload !== 'auto') nextVid.preload = 'auto';
           } else {
+            slide.dataset.userPaused = 'false';
+            if (indicator) indicator.classList.remove('visible');
             video.pause();
           }
         });
@@ -1941,8 +2456,16 @@
     }
 
     function togglePlayPause(video) {
-      if (video.paused) video.play().catch(() => {});
-      else video.pause();
+      const slide = video.closest('.video-slide');
+      const indicator = slide ? slide.querySelector('.play-indicator') : null;
+      if (video.paused) {
+        if (slide) slide.dataset.userPaused = 'false';
+        if (indicator) indicator.classList.remove('visible');
+        video.play().catch(() => {});
+      } else {
+        if (slide) slide.dataset.userPaused = 'true';
+        video.pause();
+      }
     }
 
     function seekVideo(e, track) {
@@ -1954,7 +2477,6 @@
       video.currentTime = ratio * video.duration;
     }
 
-    // Ajuste automático de resolução/proporção no player do feed
     function applyVideoAspectFit(video, stage) {
       if (!video || !video.videoWidth || !video.videoHeight) return;
       if (stage && (stage.classList.contains('is-fullscreen') || document.fullscreenElement === stage || document.webkitFullscreenElement === stage)) {
@@ -1968,7 +2490,6 @@
       const stageH = stage?.clientHeight || window.innerHeight || 835;
       const stageRatio = stageH > 0 ? stageW / stageH : (9 / 16);
 
-      // Padrão vertical do feed (ex.: 9:16 = 0.5625)
       const isPortrait = videoRatio < 0.72;
       const ratioDiff = Math.abs(videoRatio - stageRatio) / stageRatio;
       const fitsStandardFeed = isPortrait && ratioDiff <= 0.35;
@@ -1985,7 +2506,6 @@
       });
     });
 
-    // Tela cheia + rotação automática no mobile + botão X para sair
     let activeFullscreenStage = null;
 
     function isMobileDevice() {
@@ -2008,9 +2528,7 @@
       if (typeof requestFs === 'function') {
         try {
           await requestFs.call(stage);
-        } catch (_) {
-          // Mantém fallback CSS .is-fullscreen ativo se API nativa for bloqueada
-        }
+        } catch (_) {}
       }
 
       if (isMobileDevice()) {
@@ -2062,8 +2580,12 @@
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && activeFullscreenStage) {
-        exitVideoFullscreen();
+      if (e.key === 'Escape') {
+        if (activeFullscreenStage) {
+          exitVideoFullscreen();
+        } else if (state.dmReplyTarget && !document.querySelector('.modal-backdrop.open')) {
+          clearDmReply();
+        }
       }
     });
 
@@ -2074,11 +2596,12 @@
       if (!requireLoginOrModal()) return;
       try {
         const res = await apiFetch(`/api/videos/${videoId}/like`, { method: 'POST' });
-        const vid = state.videos.find((v) => v.id === videoId);
-        if (vid) {
-          vid.isLiked = res.liked;
-          vid.likesCount = res.likesCount;
-        }
+        state.videos.forEach((v) => {
+          if (v.id === videoId) {
+            v.isLiked = res.liked;
+            v.likesCount = res.likesCount;
+          }
+        });
         document.querySelectorAll(`[data-like-btn="${videoId}"]`).forEach((btn) => {
           btn.classList.toggle('liked', res.liked);
           const svg = btn.querySelector('svg');
@@ -2096,11 +2619,12 @@
       if (!requireLoginOrModal()) return;
       try {
         const res = await apiFetch(`/api/videos/${videoId}/save`, { method: 'POST' });
-        const vid = state.videos.find((v) => v.id === videoId);
-        if (vid) {
-          vid.isSaved = res.saved;
-          vid.savesCount = res.savesCount;
-        }
+        state.videos.forEach((v) => {
+          if (v.id === videoId) {
+            v.isSaved = res.saved;
+            v.savesCount = res.savesCount;
+          }
+        });
         document.querySelectorAll(`[data-save-btn="${videoId}"]`).forEach((btn) => {
           btn.classList.toggle('saved', res.saved);
           const svg = btn.querySelector('svg');
@@ -2112,6 +2636,73 @@
         showToast(res.saved ? 'Salvo nos seus favoritos!' : 'Removido dos salvos.');
       } catch (err) {
         showToast(err.message);
+      }
+    }
+
+    function openRepostModal(videoId) {
+      if (!requireLoginOrModal()) return;
+      const vid = state.videos.find((v) => v.id === videoId);
+      if (!vid) return;
+      state.activeRepostVideoId = videoId;
+      document.getElementById('repost-text-input').value = '';
+      const previewArea = document.getElementById('repost-preview-area');
+      previewArea.innerHTML = `
+        <div class="repost-preview-card">
+          ${videoThumbBoxHtml(vid.videoUrl, 'repost-preview-thumb')}
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:0.86rem;">@${escapeHtml(vid.author.username)}</div>
+            <div class="muted-text" style="font-size:0.8rem;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+              ${escapeHtml(vid.caption || 'Sem legenda')}
+            </div>
+          </div>
+        </div>
+      `;
+      hydrateVideoThumbnails(previewArea);
+      openModal('modal-repost');
+      setTimeout(() => {
+        const ta = document.getElementById('repost-text-input');
+        if (ta) ta.focus();
+      }, 100);
+    }
+
+    function openRepostFromShare() {
+      const vidId = state.activeShareVideoId;
+      closeModal('modal-share');
+      if (vidId) openRepostModal(vidId);
+    }
+
+    async function submitRepost() {
+      if (!requireLoginOrModal() || !state.activeRepostVideoId) return;
+      const btn = document.getElementById('repost-confirm-btn');
+      const text = document.getElementById('repost-text-input').value.trim();
+      btn.disabled = true;
+      try {
+        const res = await apiFetch(`/api/videos/${state.activeRepostVideoId}/repost`, {
+          method: 'POST',
+          body: JSON.stringify({ text }),
+        });
+        state.videos.forEach((v) => {
+          if (v.id === state.activeRepostVideoId) {
+            v.isReposted = true;
+            v.repostsCount = res.repostsCount;
+          }
+        });
+        document.querySelectorAll(`[data-repost-btn="${state.activeRepostVideoId}"]`).forEach((el) => el.classList.add('reposted'));
+        document.querySelectorAll(`[data-repost-count="${state.activeRepostVideoId}"]`).forEach((el) => (el.textContent = res.repostsCount));
+        if (res.repost && state.activeTab === 'feed' && state.feedTab === 'foryou') {
+          state.videos.unshift(res.repost);
+        }
+        closeModal('modal-repost');
+        showToast('Vídeo repostado!');
+        if (state.activeTab === 'feed' && state.feedTab === 'foryou') {
+          renderFeed();
+          const scroller = document.getElementById('feed-scroller');
+          if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
       }
     }
 
@@ -2133,52 +2724,12 @@
       }
     }
 
-    // COMENTÁRIOS (COM CURTIDAS E RESPOSTAS + FALLBACK LOCAL)
-    const COMMENTS_FALLBACK_KEY = 'scrolp_comments_fallback_v1';
-
-    function getCommentsFallbackStore() {
-      try {
-        const raw = localStorage.getItem(COMMENTS_FALLBACK_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return {
-          likes: parsed.likes && typeof parsed.likes === 'object' ? parsed.likes : {},
-          replies: parsed.replies && typeof parsed.replies === 'object' ? parsed.replies : {},
-        };
-      } catch (_) {
-        return { likes: {}, replies: {} };
-      }
-    }
-
-    function saveCommentsFallbackStore(store) {
-      try {
-        localStorage.setItem(COMMENTS_FALLBACK_KEY, JSON.stringify(store));
-      } catch (_) {}
-    }
-
-    function mergeCommentsWithFallback(serverComments) {
-      const store = getCommentsFallbackStore();
-      return (serverComments || []).map((c) => {
-        const serverReplies = Array.isArray(c.replies) ? c.replies : [];
-        const localReplies = Array.isArray(store.replies[c.id]) ? store.replies[c.id] : [];
-        const seenIds = new Set(serverReplies.map((r) => r.id));
-        const mergedReplies = [...serverReplies, ...localReplies.filter((r) => !seenIds.has(r.id))];
-
-        const fbLike = store.likes[c.id];
-        let isLiked = Boolean(c.isLiked);
-        let likesCount = Number.isFinite(c.likesCount) ? c.likesCount : 0;
-        if (fbLike && fbLike.isLiked !== isLiked) {
-          likesCount = Math.max(0, likesCount + (fbLike.isLiked ? 1 : -1));
-          isLiked = fbLike.isLiked;
-        }
-
-        return {
-          ...c,
-          isLiked,
-          likesCount,
-          replies: mergedReplies,
-          repliesCount: Math.max(Number(c.repliesCount) || 0, mergedReplies.length),
-        };
-      });
+    // COMENTÁRIOS (COM CURTIDAS, RESPOSTAS E PERFIL CLICÁVEL)
+    function openProfileFromComment(userId, e) {
+      if (e) e.stopPropagation();
+      if (!userId) return;
+      closeModal('modal-comments');
+      openUserProfileModal(userId);
     }
 
     async function openCommentsModal(videoId) {
@@ -2191,7 +2742,7 @@
       openModal('modal-comments');
       try {
         const data = await apiFetch(`/api/videos/${videoId}/comments`);
-        state.currentComments = mergeCommentsWithFallback(data.comments || []);
+        state.currentComments = data.comments || [];
         renderCommentsList(state.currentComments);
       } catch (err) {
         listEl.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
@@ -2229,18 +2780,25 @@
         const repliesHtml = isExpanded && replies.length
           ? `
             <div class="comment-replies-list">
-              ${replies.map((r) => `
-                <div class="comment-reply-item">
-                  ${avatarHtml(r.author, 24)}
-                  <div style="flex:1;min-width:0;">
-                    <div style="display:flex;align-items:center;gap:6px;">
-                      <strong style="font-size:0.8rem;">@${escapeHtml(r.author.username)}</strong>
-                      <span class="muted-text" style="font-size:0.7rem;">${formatTimeAgo(r.createdAt)}</span>
+              ${replies.map((r) => {
+                const rLikes = Number(r.likesCount) || 0;
+                return `
+                  <div class="comment-reply-item">
+                    <div class="comment-author-trigger" onclick="openProfileFromComment('${r.author.id}', event)">${avatarHtml(r.author, 24)}</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <strong class="comment-author-name" style="font-size:0.8rem;" onclick="openProfileFromComment('${r.author.id}', event)">@${escapeHtml(r.author.username)}</strong>
+                        <span class="muted-text" style="font-size:0.7rem;">${formatTimeAgo(r.createdAt)}</span>
+                      </div>
+                      <div style="font-size:0.84rem;margin-top:2px;word-break:break-word;">${escapeHtml(r.text)}</div>
                     </div>
-                    <div style="font-size:0.84rem;margin-top:2px;word-break:break-word;">${escapeHtml(r.text)}</div>
+                    <button type="button" class="comment-like-btn reply-like-btn ${r.isLiked ? 'liked' : ''}" onclick="toggleReplyLike('${c.id}', '${r.id}', event)" title="Curtir resposta" aria-label="Curtir resposta">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="${r.isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                      <span>${rLikes}</span>
+                    </button>
                   </div>
-                </div>
-              `).join('')}
+                `;
+              }).join('')}
             </div>
           `
           : '';
@@ -2248,10 +2806,10 @@
         return `
           <div class="comment-row" data-comment-id="${c.id}">
             <div class="comment-main">
-              ${avatarHtml(c.author, 32)}
+              <div class="comment-author-trigger" onclick="openProfileFromComment('${c.author.id}', event)">${avatarHtml(c.author, 32)}</div>
               <div class="comment-body">
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <strong style="font-size:0.84rem;">@${escapeHtml(c.author.username)}</strong>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong class="comment-author-name" style="font-size:0.84rem;" onclick="openProfileFromComment('${c.author.id}', event)">@${escapeHtml(c.author.username)}</strong>
                   <span class="muted-text" style="font-size:0.74rem;">${formatTimeAgo(c.createdAt)}</span>
                 </div>
                 <div style="font-size:0.88rem;margin-top:2px;word-break:break-word;">${escapeHtml(c.text)}</div>
@@ -2283,19 +2841,28 @@
         const res = await apiFetch(`/api/comments/${commentId}/like`, { method: 'POST' });
         comment.isLiked = Boolean(res.liked);
         comment.likesCount = Number(res.likesCount) || 0;
-        const store = getCommentsFallbackStore();
-        if (store.likes[commentId]) {
-          delete store.likes[commentId];
-          saveCommentsFallbackStore(store);
-        }
-      } catch (_) {
-        comment.isLiked = !comment.isLiked;
-        comment.likesCount = Math.max(0, (comment.likesCount || 0) + (comment.isLiked ? 1 : -1));
-        const store = getCommentsFallbackStore();
-        store.likes[commentId] = { isLiked: comment.isLiked };
-        saveCommentsFallbackStore(store);
+        renderCommentsList(state.currentComments);
+      } catch (err) {
+        showToast(err.message);
       }
-      renderCommentsList(state.currentComments);
+    }
+
+    async function toggleReplyLike(commentId, replyId, e) {
+      if (e) e.stopPropagation();
+      if (!requireLoginOrModal()) return;
+      const comment = state.currentComments.find((c) => c.id === commentId);
+      if (!comment || !Array.isArray(comment.replies)) return;
+      const reply = comment.replies.find((r) => r.id === replyId);
+      if (!reply) return;
+
+      try {
+        const res = await apiFetch(`/api/replies/${replyId}/like`, { method: 'POST' });
+        reply.isLiked = Boolean(res.liked);
+        reply.likesCount = Number(res.likesCount) || 0;
+        renderCommentsList(state.currentComments);
+      } catch (err) {
+        showToast(err.message);
+      }
     }
 
     function toggleReplyBox(commentId) {
@@ -2320,14 +2887,12 @@
       if (comment) {
         try {
           const data = await apiFetch(`/api/comments/${commentId}/replies`);
-          const store = getCommentsFallbackStore();
-          const localReplies = Array.isArray(store.replies[commentId]) ? store.replies[commentId] : [];
-          const serverReplies = Array.isArray(data.replies) ? data.replies : [];
-          const seen = new Set(serverReplies.map((r) => r.id));
-          comment.replies = [...serverReplies, ...localReplies.filter((r) => !seen.has(r.id))];
-          comment.repliesCount = Math.max(Number(data.repliesCount) || 0, comment.replies.length);
-        } catch (_) {
-          // Fallback gracioso: usa respostas em cache/localStorage
+          comment.replies = Array.isArray(data.replies) ? data.replies : (comment.replies || []);
+          comment.repliesCount = Number.isFinite(Number(data.repliesCount))
+            ? Number(data.repliesCount)
+            : comment.replies.length;
+        } catch (err) {
+          showToast(err.message);
         }
       }
       renderCommentsList(state.currentComments);
@@ -2357,32 +2922,12 @@
             el.textContent = res.commentsCount;
           });
         }
-      } catch (_) {
-        const localReply = {
-          id: `local_rep_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          commentId,
-          videoId: state.activeCommentVideoId,
-          text,
-          createdAt: Date.now(),
-          author: {
-            id: state.user.id,
-            username: state.user.username,
-            displayName: state.user.displayName || state.user.username,
-            avatarUrl: state.user.avatarUrl || '',
-          },
-        };
-        if (!Array.isArray(comment.replies)) comment.replies = [];
-        comment.replies.push(localReply);
-        comment.repliesCount = comment.replies.length;
-        const store = getCommentsFallbackStore();
-        if (!Array.isArray(store.replies[commentId])) store.replies[commentId] = [];
-        store.replies[commentId].push(localReply);
-        saveCommentsFallbackStore(store);
+        state.openReplyCommentId = null;
+        state.expandedReplyIds.add(commentId);
+        renderCommentsList(state.currentComments);
+      } catch (err) {
+        showToast(err.message);
       }
-
-      state.openReplyCommentId = null;
-      state.expandedReplyIds.add(commentId);
-      renderCommentsList(state.currentComments);
     }
 
     document.getElementById('comment-form').addEventListener('submit', async (e) => {
@@ -2398,7 +2943,7 @@
         });
         input.value = '';
         const listData = await apiFetch(`/api/videos/${state.activeCommentVideoId}/comments`);
-        state.currentComments = mergeCommentsWithFallback(listData.comments || []);
+        state.currentComments = listData.comments || [];
         renderCommentsList(state.currentComments);
         document.querySelectorAll(`[data-comment-count="${state.activeCommentVideoId}"]`).forEach((el) => {
           el.textContent = res.commentsCount;
@@ -2454,9 +2999,11 @@
           method: 'POST',
           body: JSON.stringify({ videoId, text }),
         });
+        state.videos.forEach((v) => {
+          if (v.id === videoId) v.sharesCount = (v.sharesCount || 0) + 1;
+        });
         const vid = state.videos.find((v) => v.id === videoId);
         if (vid) {
-          vid.sharesCount = (vid.sharesCount || 0) + 1;
           document.querySelectorAll(`[data-share-count="${videoId}"]`).forEach((el) => {
             el.textContent = vid.sharesCount;
           });
@@ -2476,7 +3023,9 @@
       try {
         await navigator.clipboard.writeText(url);
         const res = await apiFetch(`/api/videos/${videoId}/share`, { method: 'POST' });
-        if (vid) vid.sharesCount = res.sharesCount;
+        state.videos.forEach((v) => {
+          if (v.id === videoId) v.sharesCount = res.sharesCount;
+        });
         document.querySelectorAll(`[data-share-count="${videoId}"]`).forEach((el) => {
           el.textContent = res.sharesCount;
         });
@@ -2716,11 +3265,112 @@
 
     document.getElementById('dm-back-btn').addEventListener('click', () => {
       document.getElementById('dm-layout').classList.remove('chat-open');
+      state.activeDmPartnerId = null;
+      state.dmPartner = null;
+      state.dmMessages = [];
+      state.lastDmSignature = '';
+      clearDmReply();
       stopDmPolling();
     });
 
+    function activateDmReply(msgId) {
+      const msg = (state.dmMessages || []).find((m) => m.id === msgId);
+      if (!msg) return;
+      const isMe = state.user && msg.fromId === state.user.id;
+      const senderUsername = isMe
+        ? state.user.username
+        : (state.dmPartner ? state.dmPartner.username : 'usuario');
+      state.dmReplyTarget = {
+        id: msg.id,
+        senderUsername,
+        text: msg.text || '',
+        hasVideo: Boolean(msg.sharedVideo || msg.videoId),
+      };
+      renderDmReplyPreview();
+      const input = document.getElementById('dm-input');
+      if (input) input.focus();
+      const scrollEl = document.getElementById('dm-messages-scroll');
+      if (scrollEl && (scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight) < 80) {
+        requestAnimationFrame(() => {
+          scrollEl.scrollTop = scrollEl.scrollHeight;
+        });
+      }
+    }
+
+    function clearDmReply() {
+      state.dmReplyTarget = null;
+      renderDmReplyPreview();
+    }
+
+    function renderDmReplyPreview() {
+      const previewEl = document.getElementById('dm-reply-preview');
+      if (!previewEl) return;
+      if (!state.dmReplyTarget) {
+        previewEl.classList.remove('show');
+        previewEl.innerHTML = '';
+        return;
+      }
+      const summary = state.dmReplyTarget.text
+        ? state.dmReplyTarget.text
+        : (state.dmReplyTarget.hasVideo ? '📹 Vídeo compartilhado' : 'Mensagem');
+      previewEl.innerHTML = `
+        <div class="dm-reply-preview-info">
+          <div class="dm-reply-preview-title">Respondendo a @${escapeHtml(state.dmReplyTarget.senderUsername)}</div>
+          <div class="dm-reply-preview-text">${escapeHtml(summary)}</div>
+        </div>
+        <button type="button" class="dm-reply-cancel-btn" onclick="clearDmReply()" title="Cancelar resposta" aria-label="Cancelar resposta">✕</button>
+      `;
+      previewEl.classList.add('show');
+    }
+
+    function scrollToDmMessage(msgId, e) {
+      if (e) e.stopPropagation();
+      const row = document.querySelector(`.dm-msg-row[data-msg-id="${msgId}"]`);
+      if (!row) {
+        showToast('Mensagem original não está visível.');
+        return;
+      }
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const bubble = row.querySelector('.dm-bubble');
+      if (bubble) {
+        bubble.classList.remove('highlight-flash');
+        void bubble.offsetWidth;
+        bubble.classList.add('highlight-flash');
+      }
+    }
+
+    function openSharedVideoFromDm(msgId, e) {
+      if (e) e.stopPropagation();
+      const msg = (state.dmMessages || []).find((m) => m.id === msgId);
+      if (!msg || !msg.sharedVideo) return;
+      openVideoPlayer({
+        src: mediaUrl(msg.sharedVideo.videoUrl),
+        authorLabel: `@${msg.sharedVideo.author.username}`,
+        caption: msg.sharedVideo.caption || '',
+      });
+    }
+
+    function bindDmMessageInteractions(scrollEl) {
+      if (!scrollEl) return;
+      scrollEl.querySelectorAll('.dm-msg-row').forEach((row) => {
+        const msgId = row.dataset.msgId;
+        const bubble = row.querySelector('.dm-bubble');
+        if (!bubble || !msgId) return;
+
+        bubble.addEventListener('dblclick', (e) => {
+          if (e.target.closest('.dm-reply-quote')) return;
+          e.preventDefault();
+          activateDmReply(msgId);
+        });
+      });
+    }
+
     async function openDmConversation(partnerId) {
       state.activeDmPartnerId = partnerId;
+      state.dmPartner = null;
+      state.dmMessages = [];
+      state.lastDmSignature = '';
+      clearDmReply();
       document.getElementById('dm-layout').classList.add('chat-open');
       document.getElementById('dm-compose-form').style.display = 'flex';
       await fetchAndRenderDmMessages(true);
@@ -2738,38 +3388,76 @@
       if (!state.activeDmPartnerId) return;
       try {
         const data = await apiFetch(`/api/dms/${state.activeDmPartnerId}`);
-        document.getElementById('dm-partner-title').innerHTML = `<strong>${escapeHtml(data.partner.displayName)}</strong> <span class="muted-text">@${escapeHtml(data.partner.username)}</span>`;
+        state.dmPartner = data.partner || null;
+        if (data.partner) {
+          document.getElementById('dm-partner-title').innerHTML = `<strong style="cursor:pointer;" onclick="openUserProfileModal('${data.partner.id}')">${escapeHtml(data.partner.displayName)}</strong> <span class="muted-text" style="cursor:pointer;" onclick="openUserProfileModal('${data.partner.id}')">@${escapeHtml(data.partner.username)}</span>`;
+        }
         const scrollEl = document.getElementById('dm-messages-scroll');
         const wasAtBottom = scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight < 60;
 
         const msgs = data.messages || [];
-        if (!msgs.length) {
-          scrollEl.innerHTML = '<div class="muted-text" style="text-align:center;margin:auto;">Diga olá para iniciar a conversa!</div>';
-          return;
-        }
+        const signature = `${data.partner?.id || ''}|` + msgs.map((m) => `${m.id}:${m.text}:${m.videoId || ''}:${m.replyToId || ''}`).join('|');
+        const prevCount = state.dmMessages.length;
+        state.dmMessages = msgs;
 
-        scrollEl.innerHTML = msgs.map((m) => {
-          const isMe = m.fromId === state.user.id;
-          const videoCard = m.sharedVideo
-            ? `
-              <div class="shared-video-card" onclick="openVideoPlayer('${escapeHtml(mediaUrl(m.sharedVideo.videoUrl))}', '@${escapeHtml(m.sharedVideo.author.username)}', '${escapeHtml(m.sharedVideo.caption)}')">
-                <video src="${escapeHtml(mediaUrl(m.sharedVideo.videoUrl))}" muted playsinline preload="metadata"></video>
-                <div class="shared-video-info">
-                  <strong>@${escapeHtml(m.sharedVideo.author.username)}</strong>
-                  <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.sharedVideo.caption || 'Assistir vídeo')}</div>
+        if (signature !== state.lastDmSignature) {
+          state.lastDmSignature = signature;
+          if (!msgs.length) {
+            scrollEl.innerHTML = '<div class="muted-text" style="text-align:center;margin:auto;">Diga olá para iniciar a conversa!</div>';
+            return;
+          }
+
+          scrollEl.innerHTML = msgs.map((m) => {
+            const isMe = m.fromId === state.user.id;
+            const side = isMe ? 'me' : 'them';
+            const replyQuoteHtml = m.replyTo
+              ? `
+                <div class="dm-reply-quote" onclick="scrollToDmMessage('${m.replyTo.id}', event)">
+                  <div class="dm-reply-quote-author">@${escapeHtml(m.replyTo.senderUsername)}</div>
+                  <div class="dm-reply-quote-text">${escapeHtml(m.replyTo.text || (m.replyTo.hasVideo ? '📹 Vídeo compartilhado' : 'Mensagem'))}</div>
                 </div>
+              `
+              : '';
+            const videoCard = m.sharedVideo
+              ? `
+                <div class="shared-video-card" onclick="openSharedVideoFromDm('${m.id}', event)">
+                  ${videoThumbBoxHtml(
+                    m.sharedVideo.videoUrl,
+                    '',
+                    '<span class="shared-video-play-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>'
+                  )}
+                  <div class="shared-video-info">
+                    <strong>@${escapeHtml(m.sharedVideo.author.username)}</strong>
+                    <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.sharedVideo.caption || 'Assistir vídeo')}</div>
+                  </div>
+                </div>
+              `
+              : '';
+            const replyHoverBtn = `
+              <button type="button" class="dm-reply-hover-btn" onclick="activateDmReply('${m.id}')" title="Responder mensagem" aria-label="Responder mensagem">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+              </button>
+            `;
+            return `
+              <div class="dm-msg-row ${side}" data-msg-id="${m.id}">
+                ${isMe ? replyHoverBtn : ''}
+                <div class="dm-bubble ${side}" title="Duplo clique para responder">
+                  ${replyQuoteHtml}
+                  ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
+                  ${videoCard}
+                </div>
+                ${!isMe ? replyHoverBtn : ''}
               </div>
-            `
-            : '';
-          return `
-            <div class="dm-bubble ${isMe ? 'me' : 'them'}">
-              ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
-              ${videoCard}
-            </div>
-          `;
-        }).join('');
+            `;
+          }).join('');
 
-        if (scrollToBottom || wasAtBottom) {
+          hydrateVideoThumbnails(scrollEl);
+          bindDmMessageInteractions(scrollEl);
+
+          if (scrollToBottom || (msgs.length > prevCount && wasAtBottom)) {
+            scrollEl.scrollTop = scrollEl.scrollHeight;
+          }
+        } else if (scrollToBottom) {
           scrollEl.scrollTop = scrollEl.scrollHeight;
         }
       } catch (err) {
@@ -2783,15 +3471,18 @@
       const input = document.getElementById('dm-input');
       const text = input.value.trim();
       if (!text) return;
+      const replyToId = state.dmReplyTarget ? state.dmReplyTarget.id : null;
       input.value = '';
       try {
         await apiFetch(`/api/dms/${state.activeDmPartnerId}`, {
           method: 'POST',
-          body: JSON.stringify({ text }),
+          body: JSON.stringify({ text, replyToId }),
         });
+        clearDmReply();
         await fetchAndRenderDmMessages(true);
         loadDmContacts();
       } catch (err) {
+        input.value = text;
         showToast(err.message);
       }
     });
@@ -2822,6 +3513,60 @@
     // =========================================================================
     // PERFIL PRÓPRIO & EDIÇÃO
     // =========================================================================
+    function renderProfileGridHtml(vids, { isOwnProfile = false, tab = 'posted', onClickFn = 'openProfileVideo' } = {}) {
+      if (!vids.length) {
+        return '<div class="card muted-text" style="text-align:center;padding:28px;">Nenhum vídeo nesta aba.</div>';
+      }
+      return `<div class="video-grid">${vids.map((v, idx) => {
+        const isRepostTile = tab === 'reposts' || Boolean(v.isRepost);
+        const actionBtn = isOwnProfile && tab === 'posted'
+          ? `<button class="grid-del-btn" onclick="deleteMyVideo('${v.id}', event)">Excluir</button>`
+          : (isOwnProfile && tab === 'reposts' && v.repostId
+            ? `<button class="grid-del-btn" onclick="deleteMyRepost('${v.repostId}', event)">Remover</button>`
+            : '');
+        const repostPill = isRepostTile ? '<div class="grid-repost-pill">↻ Repost</div>' : '';
+        const repostCaptionHtml = isRepostTile
+          ? `<div class="grid-repost-caption">${escapeHtml(v.repostText || `@${v.author.username}`)}</div>`
+          : '';
+        return `
+          <div class="grid-tile" onclick="${onClickFn}(${idx})">
+            ${repostPill}
+            ${actionBtn}
+            ${videoThumbBoxHtml(v.videoUrl)}
+            <div class="grid-tile-overlay">
+              ${repostCaptionHtml}
+              <div class="grid-tile-stats">
+                <span>♥ ${v.likesCount}</span>
+                <span>${Math.round(v.duration || 0)}s</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function openProfileVideo(idx) {
+      const v = (state.profileVideos || [])[idx];
+      if (!v) return;
+      openVideoPlayerFromItem(v);
+    }
+
+    function openModalUserVideo(idx) {
+      const v = (state.modalUserVideos || [])[idx];
+      if (!v) return;
+      openVideoPlayerFromItem(v);
+    }
+
+    function openVideoPlayerFromItem(v) {
+      openVideoPlayer({
+        src: mediaUrl(v.videoUrl),
+        authorLabel: `@${v.author.username}`,
+        caption: v.caption || '',
+        repostByUsername: v.isRepost && v.repostedBy ? v.repostedBy.username : '',
+        repostText: v.isRepost ? (v.repostText || '') : '',
+      });
+    }
+
     async function loadProfileView() {
       const container = document.getElementById('profile-container');
       if (!state.user) {
@@ -2844,6 +3589,7 @@
 
         const u = state.user;
         const videos = vidsData.videos || [];
+        state.profileVideos = videos;
 
         container.innerHTML = `
           <div class="profile-header">
@@ -2866,24 +3612,13 @@
 
           <div class="segmented">
             <button class="seg-btn ${state.profileTab === 'posted' ? 'active' : ''}" onclick="switchProfileTab('posted')">Meus Vídeos</button>
+            <button class="seg-btn ${state.profileTab === 'reposts' ? 'active' : ''}" onclick="switchProfileTab('reposts')">Reposts</button>
             <button class="seg-btn ${state.profileTab === 'saved' ? 'active' : ''}" onclick="switchProfileTab('saved')">Vídeos Salvos</button>
           </div>
 
-          ${videos.length ? `
-            <div class="video-grid">
-              ${videos.map((v) => `
-                <div class="grid-tile" onclick="openVideoPlayer('${escapeHtml(mediaUrl(v.videoUrl))}', '@${escapeHtml(v.author.username)}', '${escapeHtml(v.caption)}')">
-                  ${state.profileTab === 'posted' ? `<button class="grid-del-btn" onclick="deleteMyVideo('${v.id}', event)">Excluir</button>` : ''}
-                  <video src="${escapeHtml(mediaUrl(v.videoUrl))}" muted playsinline preload="metadata"></video>
-                  <div class="grid-tile-overlay">
-                    <span>♥ ${v.likesCount}</span>
-                    <span>${Math.round(v.duration || 0)}s</span>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          ` : `<div class="card muted-text" style="text-align:center;padding:28px;">Nenhum vídeo nesta aba.</div>`}
+          ${renderProfileGridHtml(videos, { isOwnProfile: true, tab: state.profileTab, onClickFn: 'openProfileVideo' })}
         `;
+        hydrateVideoThumbnails(container);
       } catch (err) {
         container.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
       }
@@ -2901,6 +3636,32 @@
         await apiFetch(`/api/videos/${videoId}`, { method: 'DELETE' });
         showToast('Vídeo excluído.');
         loadProfileView();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function deleteMyRepost(repostId, e, fromFeed = false) {
+      if (e) e.stopPropagation();
+      if (!confirm('Remover este repost?')) return;
+      try {
+        const res = await apiFetch(`/api/reposts/${repostId}`, { method: 'DELETE' });
+        showToast('Repost removido.');
+        if (fromFeed) {
+          const removedItem = state.videos.find((v) => v.repostId === repostId);
+          state.videos = state.videos.filter((v) => v.repostId !== repostId);
+          if (removedItem) {
+            state.videos.forEach((v) => {
+              if (v.id === removedItem.id) {
+                v.isReposted = Boolean(res.isReposted);
+                v.repostsCount = Number(res.repostsCount) || 0;
+              }
+            });
+          }
+          renderFeed();
+        } else {
+          loadProfileView();
+        }
       } catch (err) {
         showToast(err.message);
       }
@@ -2945,8 +3706,9 @@
     // =========================================================================
     // PERFIL DE OUTRO CRIADOR & PLAYER MODAL
     // =========================================================================
-    async function openUserProfileModal(userId) {
+    async function openUserProfileModal(userId, tab = 'posted') {
       if (state.user && state.user.id === userId) {
+        closeModal('modal-user-profile');
         switchTab('profile');
         return;
       }
@@ -2957,10 +3719,11 @@
       try {
         const [uData, vData] = await Promise.all([
           apiFetch(`/api/users/${userId}`),
-          apiFetch(`/api/users/${userId}/videos?tab=posted`),
+          apiFetch(`/api/users/${userId}/videos?tab=${encodeURIComponent(tab)}`),
         ]);
         const u = uData.user;
         const vids = vData.videos || [];
+        state.modalUserVideos = vids;
         document.getElementById('user-modal-title').textContent = `@${u.username}`;
 
         body.innerHTML = `
@@ -2974,34 +3737,52 @@
               <div class="stat-box"><strong>${u.followersCount}</strong><span>Seguidores</span></div>
               <div class="stat-box"><strong>${u.totalLikes}</strong><span>Curtidas</span></div>
             </div>
-            <button class="btn-primary" onclick="toggleFollowFromModal('${u.id}')">
+            <button class="btn-primary" onclick="toggleFollowFromModal('${u.id}', '${tab}')">
               ${u.isFollowing ? 'Seguindo (Deixar de seguir)' : 'Seguir'}
             </button>
           </div>
-          <div class="video-grid">
-            ${vids.map((v) => `
-              <div class="grid-tile" onclick="openVideoPlayer('${escapeHtml(mediaUrl(v.videoUrl))}', '@${escapeHtml(v.author.username)}', '${escapeHtml(v.caption)}')">
-                <video src="${escapeHtml(mediaUrl(v.videoUrl))}" muted playsinline preload="metadata"></video>
-                <div class="grid-tile-overlay"><span>♥ ${v.likesCount}</span><span>${Math.round(v.duration || 0)}s</span></div>
-              </div>
-            `).join('') || '<div class="muted-text">Sem vídeos postados.</div>'}
+          <div class="segmented">
+            <button class="seg-btn ${tab === 'posted' ? 'active' : ''}" onclick="openUserProfileModal('${u.id}', 'posted')">Vídeos</button>
+            <button class="seg-btn ${tab === 'reposts' ? 'active' : ''}" onclick="openUserProfileModal('${u.id}', 'reposts')">Reposts</button>
           </div>
+          ${renderProfileGridHtml(vids, { isOwnProfile: false, tab, onClickFn: 'openModalUserVideo' })}
         `;
+        hydrateVideoThumbnails(body);
       } catch (err) {
         body.innerHTML = `<div class="alert-box alert-error">${escapeHtml(err.message)}</div>`;
       }
     }
 
-    async function toggleFollowFromModal(userId) {
+    async function toggleFollowFromModal(userId, tab = 'posted') {
       await toggleFollow(userId);
-      openUserProfileModal(userId);
+      openUserProfileModal(userId, tab);
     }
 
-    function openVideoPlayer(src, authorLabel, caption) {
+    function openVideoPlayer(opts, legacyAuthor, legacyCaption) {
+      const cfg = typeof opts === 'string'
+        ? { src: opts, authorLabel: legacyAuthor || 'Vídeo', caption: legacyCaption || '' }
+        : (opts || {});
       const video = document.getElementById('player-modal-video');
-      document.getElementById('player-modal-author').textContent = authorLabel;
-      document.getElementById('player-modal-caption').textContent = caption || '';
-      video.src = src;
+      const repostInfoEl = document.getElementById('player-modal-repost-info');
+      document.getElementById('player-modal-author').textContent = cfg.authorLabel || 'Vídeo';
+      document.getElementById('player-modal-caption').textContent = cfg.caption || '';
+
+      if (cfg.repostByUsername) {
+        repostInfoEl.style.display = 'block';
+        repostInfoEl.innerHTML = `
+          <div style="color:#67e8f9;font-weight:700;font-size:0.78rem;">↻ Repostado por @${escapeHtml(cfg.repostByUsername)}</div>
+          ${cfg.repostText ? `<div style="margin-top:4px;color:#fff;">${escapeHtml(cfg.repostText)}</div>` : ''}
+        `;
+      } else {
+        repostInfoEl.style.display = 'none';
+        repostInfoEl.innerHTML = '';
+      }
+
+      video.style.opacity = '0';
+      const reveal = () => { video.style.opacity = '1'; };
+      video.onloadeddata = reveal;
+      video.onplaying = reveal;
+      video.src = cfg.src || '';
       openModal('modal-video-player');
       video.play().catch(() => {});
     }
@@ -3009,7 +3790,11 @@
     function closeVideoPlayer() {
       const video = document.getElementById('player-modal-video');
       video.pause();
-      video.src = '';
+      video.onloadeddata = null;
+      video.onplaying = null;
+      video.style.opacity = '0';
+      video.removeAttribute('src');
+      video.load();
       closeModal('modal-video-player');
     }
 
